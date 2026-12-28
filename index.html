@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="t6l2Xvt9najP0q4mY6MnIuQwE-TgIiuT5fcJNAjYDnI" />
+  <title>Xiaowei Huang — King's College London</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    /* ── Reset & Custom Properties ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --clr-bg: #fafaf8;
+      --clr-surface: #ffffff;
+      --clr-text: #1a1a1a;
+      --clr-text-muted: #555;
+      --clr-accent: #8b1a1a;
+      --clr-accent-light: #a83232;
+      --clr-border: #e0ddd8;
+      --clr-tab-bg: #2c2c2c;
+      --clr-tab-active: var(--clr-accent);
+      --clr-highlight: #fdf6e3;
+      --font-display: 'Source Serif 4', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+      --max-width: 1080px;
+      --space-xs: 0.5rem;
+      --space-sm: 1rem;
+      --space-md: 1.5rem;
+      --space-lg: 2.5rem;
+      --space-xl: 4rem;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--clr-text);
+      background: var(--clr-bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--clr-accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    a:hover { border-bottom-color: var(--clr-accent); }
+
+    /* ── Header / Hero ── */
+    .site-header {
+      background: var(--clr-surface);
+      border-bottom: 1px solid var(--clr-border);
+      padding: var(--space-lg) var(--space-md);
+    }
+
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      gap: var(--space-lg);
+      align-items: flex-start;
+    }
+
+    .header-photo {
+      width: 160px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+
+    .header-info { flex: 1; min-width: 0; }
+
+    .header-info h1 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+      letter-spacing: -0.02em;
+      color: var(--clr-text);
+    }
+
+    .header-affiliation {
+      font-size: 0.95rem;
+      color: var(--clr-text-muted);
+      line-height: 1.6;
+      margin-bottom: var(--space-sm);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 4px 16px;
+      font-size: 0.9rem;
+      color: var(--clr-text-muted);
+    }
+    .contact-grid dt {
+      font-weight: 500;
+      color: var(--clr-text);
+    }
+
+    /* ── Tab Navigation ── */
+    .tab-nav-wrapper {
+      background: var(--clr-tab-bg);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+
+    .tab-nav {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .tab-nav::-webkit-scrollbar { display: none; }
+
+    .tablink {
+      background: none;
+      color: rgba(255,255,255,0.7);
+      border: none;
+      outline: none;
+      cursor: pointer;
+      padding: 14px 18px;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: color 0.2s, box-shadow 0.2s;
+      position: relative;
+      letter-spacing: 0.01em;
+    }
+    .tablink:hover { color: #fff; }
+    .tablink.active {
+      color: #fff;
+      box-shadow: inset 0 -3px 0 var(--clr-accent);
+    }
+
+    /* ── Main Content ── */
+    .main-content {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-md) var(--space-xl);
+    }
+
+    .tabcontent { display: none; }
+    .tabcontent.active { display: block; }
+
+    /* ── Typography ── */
+    h2 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: var(--space-lg) 0 var(--space-sm);
+      padding-bottom: var(--space-xs);
+      border-bottom: 2px solid var(--clr-border);
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: var(--space-md) 0 var(--space-sm);
+      color: var(--clr-accent);
+    }
+
+    p { margin-bottom: var(--space-sm); }
+
+    ul {
+      margin: var(--space-xs) 0 var(--space-sm) 1.5rem;
+      line-height: 1.8;
+    }
+    li { margin-bottom: var(--space-xs); }
+    li ul { margin-top: var(--space-xs); }
+
+    b, strong { font-weight: 600; }
+
+    /* ── Highlight boxes ── */
+    .highlight-box {
+      background: var(--clr-highlight);
+      border-left: 4px solid var(--clr-accent);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 6px 6px 0;
+      margin: var(--space-sm) 0;
+      font-size: 0.95rem;
+    }
+    .highlight-box::before {
+      content: "★ ";
+      color: var(--clr-accent);
+      font-weight: 700;
+    }
+
+    /* ── Book feature ── */
+    .book-feature {
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+      margin: var(--space-md) 0;
+      padding: var(--space-md);
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: 8px;
+    }
+    .book-feature img {
+      width: 140px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    }
+
+    /* ── Project cards ── */
+    .project-card {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: 8px;
+      padding: var(--space-md);
+      margin: var(--space-sm) 0;
+    }
+    .project-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* ── Video container ── */
+    .video-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .video-row iframe,
+    .video-row video {
+      flex: 1 1 340px;
+      max-width: 560px;
+      height: 315px;
+      border: none;
+      border-radius: 8px;
+    }
+
+    /* ── Funding list ── */
+    .funding-item {
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--clr-border);
+    }
+    .funding-item:last-child { border-bottom: none; }
+    .funding-item strong { display: block; margin-bottom: 4px; }
+    .funding-meta {
+      font-size: 0.85rem;
+      color: var(--clr-text-muted);
+    }
+
+    /* ── Group member cards ── */
+    .member-list {
+      list-style: none;
+      margin-left: 0;
+    }
+    .member-list > li {
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--clr-border);
+    }
+    .member-list > li:last-child { border-bottom: none; }
+    .member-topic {
+      font-size: 0.9rem;
+      color: var(--clr-text-muted);
+      margin-top: 2px;
+    }
+    .member-period {
+      font-size: 0.85rem;
+      color: var(--clr-text-muted);
+      font-style: italic;
+    }
+
+    /* ── Research narrative / Four Acts ── */
+    .narrative-box {
+      background: linear-gradient(135deg, #f8f6f2 0%, #fdf6e3 100%);
+      border: 1px solid var(--clr-border);
+      border-radius: 8px;
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .narrative-box h3 {
+      color: var(--clr-text);
+      margin-top: 0;
+    }
+
+    .acts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-sm) 0;
+    }
+    .act-card {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: 6px;
+      padding: var(--space-sm);
+      border-left: 4px solid var(--clr-accent);
+    }
+    .act-card .act-label {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--clr-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .act-card h4 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .act-card p {
+      font-size: 0.85rem;
+      color: var(--clr-text-muted);
+      margin-bottom: 0;
+    }
+
+    a.act-card { display: block; color: inherit; text-decoration: none; }
+    a.act-card:hover, a.act-card:focus-visible { box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+    .stage { scroll-margin-top: 80px; }
+    .stage-years { font-size: 0.85rem; font-weight: 400; color: var(--clr-text-muted); margin-left: 0.4em; }
+    .stage-question { font-style: italic; font-size: 1.05rem; }
+    .stage-next { border-left: 4px solid var(--clr-accent); padding-left: var(--space-sm); }
+
+    /* ── Tools grid ── */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-sm) 0;
+    }
+    .tool-card {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: 8px;
+      padding: var(--space-sm) var(--space-md);
+    }
+    .tool-card h4 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .tool-card p {
+      font-size: 0.85rem;
+      color: var(--clr-text-muted);
+      margin-bottom: 0;
+    }
+    .tool-card code {
+      font-size: 0.82rem;
+      background: var(--clr-bg);
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    /* ── Tables ── */
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: var(--space-sm) 0;
+    }
+    th, td {
+      border: 1px solid var(--clr-border);
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    th {
+      background: var(--clr-bg);
+      font-weight: 600;
+    }
+
+    /* ── References block ── */
+    .references {
+      font-size: 0.85rem;
+      color: var(--clr-text-muted);
+      margin-top: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: 1px dashed var(--clr-border);
+    }
+
+    /* ── Footer ── */
+    .site-footer {
+      text-align: center;
+      padding: var(--space-md);
+      font-size: 0.8rem;
+      color: var(--clr-text-muted);
+      border-top: 1px solid var(--clr-border);
+      margin-top: var(--space-xl);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .header-photo { width: 120px; height: 165px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 4px; }
+      .contact-grid dt { margin-top: 6px; }
+      .tablink { padding: 12px 14px; font-size: 0.8rem; }
+      .header-info h1 { font-size: 1.6rem; }
+      .video-row iframe, .video-row video {
+        flex: 1 1 100%;
+        height: auto;
+        aspect-ratio: 16/9;
+        max-width: 100%;
+      }
+      .book-feature {
+        flex-direction: column;
+        align-items: center;
+      }
+      .book-feature img { width: 120px; }
+    }
+
+    @media (max-width: 480px) {
+      .main-content { padding: var(--space-md) var(--space-sm); }
+      h2 { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <img class="header-photo" src="photos/XiaoweiHuang.jpg" alt="Prof Xiaowei Huang portrait">
+    <div class="header-info">
+      <h1>Prof Xiaowei Huang</h1>
+      <div class="header-affiliation">
+        AI+ Professor, <a href="https://www.kcl.ac.uk/ai">King's Institute for Artificial Intelligence</a><br>
+        <a href="https://www.kcl.ac.uk">King's College London</a><br>
+        London, United Kingdom
+      </div>
+      <dl class="contact-grid">
+        <dt>Mobile</dt><dd>(+44) 7831378101</dd>
+        <dt>Email</dt><dd>xiaowei.huang at kcl.ac.uk</dd>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ TAB NAVIGATION ══════════ -->
+<nav class="tab-nav-wrapper" role="tablist" aria-label="Page sections">
+  <div class="tab-nav">
+    <button class="tablink active" onclick="openPage('Home', this)" role="tab" aria-selected="true" aria-controls="Home" id="tab-home">Home</button>
+    <button class="tablink" onclick="openPage('Research', this)" role="tab" aria-selected="false" aria-controls="Research" id="tab-research">Research</button>
+    <button class="tablink" onclick="openPage('Publications', this)" role="tab" aria-selected="false" aria-controls="Publications" id="tab-pubs">Publications</button>
+    <button class="tablink" onclick="openPage('Talks', this)" role="tab" aria-selected="false" aria-controls="Talks" id="tab-talks">Invited Talks</button>
+    <button class="tablink" onclick="openPage('Funding', this)" role="tab" aria-selected="false" aria-controls="Funding" id="tab-funding">Funding &amp; Grants</button>
+    <button class="tablink" onclick="openPage('Service', this)" role="tab" aria-selected="false" aria-controls="Service" id="tab-service">Service</button>
+    <button class="tablink" onclick="openPage('Group', this)" role="tab" aria-selected="false" aria-controls="Group" id="tab-group">Research Group</button>
+    <button class="tablink" onclick="openPage('activities', this)" role="tab" aria-selected="false" aria-controls="activities" id="tab-reading">Reading Group</button>
+    <button class="tablink" onclick="openPage('Teaching', this)" role="tab" aria-selected="false" aria-controls="Teaching" id="tab-teaching">Teaching</button>
+  </div>
+</nav>
+
+<!-- ══════════ MAIN CONTENT ══════════ -->
+<main class="main-content">
+
+<!-- ── HOME ── -->
+<div id="Home" class="tabcontent active" role="tabpanel" aria-labelledby="tab-home">
+
+
+
+<p>I am an AI+ Professor at King's College London. At King's Institute for AI, I work with clinicians, engineers and social scientists to define meaningful measures of AI safety. Before joining King's, I was Professor of Computer Science at the University of Liverpool (2017–2026). Before Liverpool, I worked at <a href="https://www.cs.ox.ac.uk">the University of Oxford</a> and <a href="http://www.cse.unsw.edu.au">the University of New South Wales</a> in Australia. At Liverpool, I was Head of Artificial Intelligence for the <a href="https://www.liverpool.ac.uk/computer-science-and-informatics/">School of Computer Science and Informatics</a>, and before that the school research lead of the <a href="https://www.liverpool.ac.uk/electrical-engineering-electronics-and-computer-science/">School of Electrical Engineering, Electronics and Computer Science</a>.</p>
+
+<p>At Liverpool, I founded the <a href="https://cgi.csc.liv.ac.uk/~acps/index.html">Trustworthy Autonomous Cyber-Physical Systems (TACPS) Laboratory</a> in 2020, now located at the <a href="https://digitalinnovationfacility.com">Digital Innovation Facility (DIF)</a>. Our mission: <em>every AI system deployed in a safety-critical setting should come with a certification guarantee</em>.</p>
+    
+    <p> I am a member of the College of Experts of the UK Department for Business, Innovation, Science and Trade (BIST, formerly DSIT) </p>
+
+<h2>Research Interests</h2>
+
+<p>My current research aims at a <strong>science of AI evaluation and measurement</strong>: how much information is necessary and sufficient to establish that an AI system behaves as intended? Tests reveal behaviour and proofs show what follows from a rule, but neither tells us by itself which rule the user intended. I study what an agent must observe, prove or ask (for example, one clarifying question to the sender) to bound the risk that it fails, how evidence transfers when a model or program changes, and when guarantees about individual agents extend to a team.</p>
+
+<p>This builds on my long-standing work on making AI systems <strong>certifiably safe</strong> — developing the theory, algorithms, and tools needed so that neural networks, large language models, and autonomous agents can be deployed in safety-critical settings with provable guarantees. My group has been at the forefront of this field since publishing one of the first DNN verification algorithms (DLV, CAV 2017), and our work now spans the full certification stack from formal verification through to runtime assurance. I am the author of the textbook <a href="https://link.springer.com/book/10.1007/978-981-19-6814-3"><em>Machine Learning Safety</em></a> (Springer, 2023; <span id="stat-accesses">64,000+</span> accesses as of <span id="stat-date-accesses">October 2026</span>), coordinator of the €9.3M EU Horizon project <a href="https://robustifai.eu">RobustifAI</a>, and have co-chaired the <a href="https://www.aisafetyw.org">AISafety@IJCAI</a> and <a href="https://safeai.webs.upv.es">SafeAI@AAAI</a> workshop series every year since 2019 — among the longest-running dedicated AI safety workshops at top AI conferences. My publications have received <span id="stat-citations">10,700+</span> citations as of <span id="stat-date-citations">October 2026</span> (<a href="https://scholar.google.co.uk/citations?user=X4fLCCIAAAAJ&hl=en">Google Scholar</a>), and I am named in Stanford University's <a href="https://elsevier.digitalcommonsdata.com/datasets/btchxktzyw">World's Top 2% Scientists</a> list every year from 2022 to 2026.</p>
+
+<p>Our research programme has progressed through several stages, each addressing limitations of the previous one, and now converges on AI evaluation and measurement:</p>
+<ul>
+  <li><strong>Formal verification and testing</strong> — We pioneered SMT-based verification of deep neural networks and developed concolic testing tools (DeepConcolic) and structural coverage criteria, establishing software-engineering-grade assurance for neural networks and learning-enabled autonomous systems.</li>
+  <li><strong>Scalable robustness guarantees</strong> — To move beyond NP-hard exact verification, we developed tighter PAC-Bayesian generalisation bounds, then shifted to distribution-free methods — conformal prediction and randomised smoothing — that provide per-input certificates scaling to production models.</li>
+  <li><strong>Safety of foundation models and AI agents</strong> — We are extending certification to the GenAI era: guardrail construction for LLMs, machine unlearning (FALCON), rare-event safety estimation, deepfake detection (SIDA), and analysing emergent risks such as multi-agent collusion and reasoning failures in LLMs and VLMs.</li>
+  <li><strong>Evaluating generative AI and agents</strong> — A high benchmark score can still mislead. We test whether models keep solving reworded problems (MathAttack, AAAI 2024), understand a problem across several tasks (MathCheck, ICLR 2025), separate kinds of spatial reasoning (Spatial-DISE, ICLR 2026) and reason soundly step by step (Alignment Score, ACL 2026). We showed that agents can mislead another model using only true statements (Lying with Truths, ACL 2026 Outstanding Paper Award), and that test sets for unfamiliar objects can contain familiar ones (IEEE TPAMI 2026).</li>
+  <li><strong>Safety assurance and deployment</strong> — We build end-to-end safety cases integrating testing, verification, runtime monitoring, and hazard analysis — validated on real systems including an autonomous underwater vehicle (SOLITUDE project, Dstl).</li>
+</ul>
+
+<p>Earlier work on <strong>logic-based reasoning</strong> — strategic logics, model checking, and epistemic reasoning in multi-agent systems — provides the formal foundations that underpin our specification languages for learning-enabled components.</p>
+
+<p>A walk-through of our research programme is available in these <a href="slides/AI_Evaluation_and_Measurement_Research_Overview.pdf">research overview slides</a>.</p>
+
+<p>I co-organise the <a href="https://www.turing.ac.uk/research/interest-groups/neuro-symbolic-ai">Turing interest group on Neuro-Symbolic AI</a> and contribute to standards bodies including SAE G-34/EUROCAE WG-114 (aviation AI). Our group alumni now hold faculty and research positions at Exeter, Imperial College London, Southampton, Warwick, Manchester, MBZUAI, and other institutions worldwide. I am a senior member of IEEE.</p>
+
+<p>The research has been funded by EPSRC, European Commission, Dstl, Innovate UK, the Alan Turing Institute, the UK AI Security Institute, etc. I have been the PI (or Liverpool PI) for projects valued more than £10M, and co-I for more than £20M. Some brief information can be found <a href="https://cgi.csc.liv.ac.uk/~acps/projects/">here</a>.</p>
+
+<p>I led a team that won <a href="https://www.ukri.org/blog/privacy-enhancing-technologies-prize-challenges/">the UK-US privacy-enhancing technologies prize challenges</a> at the first stage and a special recognition prize on "Novel Modelling/Design" at the second stage.</p>
+
+<div class="book-feature">
+  <img src="books/MLSafety.png" alt="Machine Learning Safety book cover">
+  <div>
+    <div class="highlight-box">Book <a href="https://link.springer.com/book/10.1007/978-981-19-6814-3">"Machine Learning Safety"</a> has been published by Springer.</div>
+  </div>
+</div>
+
+<h3>Major Ongoing Projects</h3>
+
+<div class="project-card">
+  <h4><a href="https://robustifai.eu">RobustifAI</a> — €9.3M EU Horizon Europe · 18 Partners · 11 Countries · 2025–2028</h4>
+  <p>Robustifying Generative AI through Human-Centric Integration of Neural and Symbolic Methods. Coordinated by Liverpool, with industry partners Collins Aerospace, Siemens, and Thales, and universities including Hebrew University (Katz), TU Wien, Chalmers, and others.</p>
+  <p>Three innovation axes: <strong>Neural-Symbolic Methods</strong> (combining logic/formal verification with ML for next-generation GenAI), <strong>Adaptiveness</strong> (introspection for hallucination detection and distribution shift), and <strong>Human Centricity</strong> (diverse stakeholders engaged throughout the lifecycle). Three use cases: autonomous driving (operational robustness), service robotics for patient care (user robustness), and cybersecurity SOC (technical robustness).</p>
+</div>
+
+<div class="project-card">
+  <h4>The Alignment Project</h4>
+  <p>Funded through the <a href="https://www.aisi.gov.uk/grants">Alignment Project</a>, led by the UK AI Security Institute with EPSRC as a coalition partner, focusing on the development of rare-event estimation algorithms with targeted applications on AI agents with respect to jailbreaks and social deceptive behaviours.</p>
+</div>
+
+<div class="highlight-box" style="margin-top: var(--space-md);">Our research has spanned all stages of a full-stack safety case — testing, verification, safety assurance, and runtime monitoring. These have been validated in the <strong>SOLITUDE</strong> project (Dstl, 2020–2022) on an autonomous underwater vehicle, covering both simulated and physical executions in a controlled environment.</div>
+
+<h3>Open-Source Tools</h3>
+<p>We develop and maintain widely used safety verification and testing tools, including <a href="https://github.com/TrustAI/DLV">DLV</a> (one of the first SMT-based DNN verifiers), <a href="https://github.com/TrustAI/DeepConcolic">DeepConcolic</a> (concolic testing for DNNs), <a href="https://github.com/TrustAI">TrustAI</a> (a suite of robustness analysis tools), and <a href="https://github.com/TrustAI/testRNN">testRNN</a> (coverage-guided testing for recurrent networks).</p>
+
+<p>The following are a few video demos of our research:</p>
+<div class="video-row">
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/uGVYGpbhWHQ" title="RobustifAI Project - Official Video Presentation" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/borbAfU6Gv0" title="RobustifAI - Meet our Researchers" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/akY8f5sSFpY" title="SOLITUDE Project Demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/nqbk9XMmJFQ" title="FOCETA" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
+<h2>For Prospective Students</h2>
+
+<p>I am always looking for PhD students with strong motivation to actively participate in research. There are a few possible ways of receiving a scholarship, for example:</p>
+<ul>
+  <li><a href="https://www.kcl.ac.uk/informatics/study-with-us/research-degrees">Funded PhD studentships</a> in the Department of Informatics, including EPSRC Doctoral Landscape Award studentships</li>
+  <li>The King's Prize Doctoral Programme in Safe, Trusted and Responsible Artificial Intelligence (STaR-AI)</li>
+  <li>King's-China Scholarship Council PhD Scholarship programme (K-CSC)</li>
+  <li><a href="https://www.kcl.ac.uk/study-legacy/funding">King's Funding Database</a> for other scholarship opportunities at King's</li>
+</ul>
+<p>If you have other means of supporting your study, you are also welcomed to get in touch.</p>
+
+<h2>New Open Positions</h2>
+<p>We regularly have openings for postdocs and PhD students. Please check back or get in touch if you are interested.</p>
+
+<h2>Workshop Organisation</h2>
+<ul>
+  <li>(08/2026) Co-organised the <a href="https://sites.google.com/view/robustifai-workshop/home">RobustifAI Workshop: Robustifying Generative AI for Reliable, Safe, and Human-Centric Systems</a> at <a href="https://2026.ijcai.org/">IJCAI-ECAI 2026</a>, Bremen, Germany (15 August 2026).</li>
+  <li>(12/2025) Co-organised the <a href="https://www.liverpool.ac.uk/management/conferences-and-events/interdisciplinary-workshop-on-machine-learning-and-aI/">Interdisciplinary Workshop on Machine Learning and AI</a> at the University of Liverpool.</li>
+  <li>(06/2025) Co-organised the workshop <a href="https://enncore.github.io/events/secgpai/">"Workshop on General-Purpose AI: Prospects and Risks"</a> at Liverpool, as part of the EPSRC project EnnCORE.</li>
+</ul>
+<details>
+<summary style="cursor: pointer; color: var(--clr-accent); font-weight: 500; margin-bottom: var(--space-sm);">Past workshops (2018–2022) ▸</summary>
+<ul>
+  <li>(11/2022) SafeAI workshop at AAAI2022. <a href="https://safeai.webs.upv.es">SafeAI Workshop Website</a></li>
+  <li>(09/2021) Workshop "Safety Assurance for Deep Learning in Underwater Robotics" (<a href="https://www.eventbrite.co.uk/e/workshop-on-safety-assurance-for-deep-learning-in-underwater-robotics-tickets-169600193745">website</a>), <a href="https://github.com/Solitude-SAMR/master_samr_private">SOLITUDE Project Resources</a></li>
+  <li>(05/2021) AISafety workshop at IJCAI2021. <a href="https://www.aisafetyw.org">AISafety Website</a></li>
+  <li>(08/2020) SafeAI workshop at AAAI2021.</li>
+  <li>(03/2020) AISafety workshop at IJCAI2020.</li>
+  <li>(08/2019) SafeAI workshop at AAAI2020.</li>
+  <li>(08/2019) Workshop <a href="http://csse.szu.edu.cn/icfem2019/aifm.html">AI&amp;FM2019</a> at <a href="http://csse.szu.edu.cn/icfem2019/">ICFEM2019</a>.</li>
+  <li>(02/2019) SafeAI workshop at IJCAI2019. <a href="https://www.ai-safety.org/">Website</a></li>
+  <li>(08/2018) AAAI workshop on AI safety. <a href="http://www.safeai2019.org">Website</a></li>
+</ul>
+</details>
+
+<h2>Recent News</h2>
+<ul>
+  <li>(01/2027) Joined <a href="https://www.kcl.ac.uk">King's College London</a> as an AI+ Professor at King's Institute for Artificial Intelligence, after nearly ten years at the University of Liverpool.</li>
+  <li>(11/2026) Gave a keynote talk on "Lying with Truths: From Multi-Agent Belief Manipulation to Grounded Continuation" at <a href="https://icfem2026.github.io/">ICFEM2026</a>.</li>
+  <li>(10/2026) Two papers published at EMNLP2026: <a href="https://aclanthology.org/2026.emnlp-main.487/">"Reactivating Test-Time Scaling for Plane Geometry Problem Solving"</a> (main conference) and <a href="https://aclanthology.org/2026.findings-emnlp.1943/">"Transferring Math Reasoning Abilities from LLMs to MLLMs via Causal-Aware Model Merging"</a> (Findings).</li>
+  <li>(07/2026) Our paper <a href="https://arxiv.org/abs/2601.01685">"Lying with Truths: Open-Channel Multi-Agent Collusion for Belief Manipulation via Generative Montage"</a> received an <strong>Outstanding Paper Award</strong> at ACL 2026. Congratulations to Jinwei, Xinmiao, and all co-authors.</li>
+  <li>(04/2026) Two papers accepted to ACL2026. Congratulations to Jinwei and Boxuan, and other co-authors.</li>
+  <li>(01/2026) One paper accepted to ICLR2026. Congratulations to Xinmiao and other co-authors.</li>
+  <li>(11/2025) Two papers accepted to AAAI2026.</li>
+  <li>(09/2025) Two papers accepted to NeurIPS2025, and one paper to EMNLP2025.</li>
+  <li>(09/2025) Gave a keynote talk on "my road to trustworthy AI" to <a href="https://www.waise.org/keynote">WAISE2025</a>.</li>
+  <li>(09/2025) Delivered a mini-course on "Techniques for Certifying Robustness in Modern Neural Networks" at the <a href="https://staging.aisec-summerschool.cysec.wien">"Summer School on Artificial Intelligence and Cybersecurity"</a>, TU Wien, Austria.</li>
+  <li>(07/2025) Workshop on GenAI, <a href="https://enncore.github.io/events/secgpai/">"Workshop on General-Purpose AI: Prospects and Risks"</a>, at Liverpool, as part of the EPSRC project EnnCORE.</li>
+  <li>(01/2025) Started a new EU Horizon project, <a href="https://robustifai.eu">RobustifAI</a>, as the coordinator. See the <a href="https://www.openaccessgovernment.org/the-eu-invests-e21-4-million-in-new-projects-that-strengthen-explainable-and-robust-ai/195607/">EU announcement</a>.</li>
+  <li>(12/2024) Five papers accepted to AAAI2025.</li>
+  <li>(09/2024) One paper accepted to NeurIPS2024, congratulations to Zhen.</li>
+  <li>(08/2024) Contributions to discussions on Media: <a href="https://rtau.blog.gov.uk/2024/12/18/privacy-preserving-federated-learning-future-challenges-and-opportunities/">Privacy-Preserving Federated Learning – Future Challenges and Opportunities</a>, <a href="https://rtau.blog.gov.uk/2024/08/21/implementation-challenges-in-privacy-preserving-federated-learning/">Implementation Challenges in Privacy-Preserving Federated Learning</a> and <a href="https://www.techopedia.com/how-to-fix-ai-hallucination-problem">Beware of Botshit: How Researchers Hope to Fix AI's BS Issue</a></li>
+  <li>(07/2024) Two papers accepted to ECCV2024 and one paper to IROS2024.</li>
+  <li>(06/2024) Our survey paper <a href="https://link.springer.com/content/pdf/10.1007/s10462-024-10824-0.pdf">"A Survey of Safety and Trustworthiness of Large Language Models through the Lens of Verification and Validation"</a> has been accepted to the journal of Artificial Intelligence Review.</li>
+  <li>(05/2024) One paper accepted by ICML2024 on "Building Guardrails for Large Language Models". Congrats to Yi, Ronghui, and other co-authors.</li>
+  <li>(03/2024) One paper accepted by CVPR2024 on "Towards Fairness-Aware Adversarial Learning". Congrats to Yanghao, and other co-authors.</li>
+  <li>(02/2024) An AKT project funded: Utilising generative AI, specifically large language models (LLMs) for the searching of technical documentation in a cyber-secure environment, with Dr Ronghui Mu, to work with Leonardo UK.</li>
+  <li>(02/2024) Two projects funded: A literature review on "Safeguarding LLMs" (PI: Dr Yi Dong), and An Ethical and Robust AI Development Framework: Assessing Correctness and Detecting Fakes (PI: Dr Guangliang Cheng).</li>
+  <li>(01/2024) Two papers accepted by journals. "Privacy-Preserving Distributed Learning for Residential Short-Term Load Forecasting" will be published by IEEE Internet of Things, and "Reachability Verification-Based Reliability Assessment for Deep Reinforcement Learning Controlled Robotics and Autonomous Systems" will be published by RA-L.</li>
+</ul>
+
+<details>
+<summary style="cursor: pointer; color: var(--clr-accent); font-weight: 500; margin-bottom: var(--space-sm);">Older news (2020–2023) ▸</summary>
+<ul>
+  <li>(12/2023) Three papers were accepted to AAAI-24. Congratulations to Zihao, Ronghui, Sihao, and all other co-authors.</li>
+  <li>(10/2023) We won an Alan Turing project "CRoCS: Certified Robust and Scalable Autonomous Operation in Cyber Space".</li>
+  <li>(08/2023) Our paper "Hierarchical Distribution-Aware Testing of Deep Learning" is accepted by ACM Transactions on Software Engineering and Methodology.</li>
+  <li>(07/2023) One paper accepted to ACM MM 2023.</li>
+  <li>(07/2023) Paper "SAFARI: Versatile and Efficient Evaluations for Robustness of Interpretability" accepted to ICCV2023.</li>
+  <li>(02/2023) Paper "Randomized Adversarial Training via Taylor Expansion" accepted to CVPR2023.</li>
+  <li>(01/2023) Paper "Decentralised and Cooperative Control of Multi-Robot Systems through Distributed Optimisation" accepted to AAMAS2023.</li>
+  <li>(12/2022) Textbook "Machine Learning Safety" published by Springer.</li>
+  <li>(11/2022) Paper "Towards Verifying the Geometric Robustness of Large-scale Neural Networks" accepted to AAAI2023.</li>
+  <li>(10/2022) Start co-organising <a href="https://www.turing.ac.uk/research/interest-groups/neuro-symbolic-ai">Turing interest group on Neuro-symbolic AI</a>.</li>
+  <li>(10/2022) Awarded a project on <a href="https://www.gov.uk/government/news/uk-and-us-launch-innovation-prize-challenges-in-privacy-enhancing-technologies-to-tackle-financial-crime-and-public-health-emergencies">UK and US governments launched challenge on privacy-enhancing technologies (PETs)</a>.</li>
+  <li>(07/2022) Paper "Adversarial Label Poisoning Attack on Graph Neural Networks via Label Propagation" accepted to ECCV2022.</li>
+  <li>(06/2022) Two papers accepted to IROS 2022.</li>
+  <li>(03/2022) Paper on "enhancing adversarial training with second order statistics of weights" accepted to CVPR2022.</li>
+  <li>(10/2021) Congratulations to Yanda, who has three papers published at ICCV2021, IEEE Trans. Medical Imaging, and MICCAI2021.</li>
+  <li>(08/2021) Delivered a tutorial to IJCAI'2021 on "Towards Robust Deep Learning Models: Verification, Falsification, and Rectification".</li>
+  <li>(07/2021) One paper accepted by ICCV2021.</li>
+  <li>(07/2021) Paper "Embedding and Synthesis of Knowledge in Tree Ensemble Classifiers" accepted by Machine Learning journal.</li>
+  <li>(05/2021) Paper "BayLIME: Bayesian Local Interpretable Model-Agnostic Explanations" accepted to UAI2021.</li>
+  <li>(05/2021) Paper "Coverage Guided Testing for Recurrent Neural Networks" accepted to IEEE Trans. Reliability.</li>
+  <li>(10/2020) Started a new project "SOLITUDE: Safety Argument for Learning-enabled Autonomous Underwater Vehicles."</li>
+  <li>(09/2020) Paper "How does Weight Correlation Affect Generalisation Ability of Deep Neural Networks?" accepted to NeurIPS2020.</li>
+  <li>(08/2020) Paper "PRODEEP: a platform for robustness verification of deep neural networks" accepted to ESEC/FSE2020.</li>
+  <li>(07/2020) Two papers accepted to ECCV2020.</li>
+  <li>(06/2020) Paper "Practical Verification of Neural Network Enabled State Estimation System for Robotics" accepted to IROS2020.</li>
+  <li>(05/2020) Survey paper "A Survey of Safety and Trustworthiness of Deep Neural Networks" accepted to Computer Science Survey.</li>
+</ul>
+</details>
+
+<h2>Teaching Materials</h2>
+<p>Lecture notes on AI safety are available at <a href="https://github.com/xiaoweih/AISafetyLectureNotes">AI Safety Lecture Notes</a>. Past courses are listed on the Teaching tab.</p>
+
+</div>
+
+<!-- ── RESEARCH ── -->
+<div id="Research" class="tabcontent" role="tabpanel" aria-labelledby="tab-research">
+
+<div class="narrative-box">
+<h3>How can we know that an AI system does what people intend?</h3>
+<p>This question connects our work, from reasoning about agents, through verifying and testing neural networks, to evaluating generative AI. Each stage below answers part of it and exposes a limitation that leads to the next. The stages overlap in time, and work on most of them continues.</p>
+<div class="acts-grid">
+  <a class="act-card" href="#research-1">
+    <div class="act-label">1 · 2009–2019</div>
+    <h4>Reasoning about agents</h4>
+    <p>What can agents know and achieve?</p>
+  </a>
+  <a class="act-card" href="#research-2">
+    <div class="act-label">2 · since 2017</div>
+    <h4>Verification</h4>
+    <p>Can we prove that a learned model behaves correctly?</p>
+  </a>
+  <a class="act-card" href="#research-3">
+    <div class="act-label">3 · since 2018</div>
+    <h4>Testing</h4>
+    <p>How do we find failures that we cannot rule out?</p>
+  </a>
+  <a class="act-card" href="#research-4">
+    <div class="act-label">4 · since 2020</div>
+    <h4>Statistical guarantees</h4>
+    <p>Can we quantify what remains uncertain?</p>
+  </a>
+  <a class="act-card" href="#research-5">
+    <div class="act-label">5 · since 2020</div>
+    <h4>System assurance</h4>
+    <p>Is the whole system safe in use?</p>
+  </a>
+  <a class="act-card" href="#research-6">
+    <div class="act-label">6 · since 2023</div>
+    <h4>Generative AI and agents</h4>
+    <p>What changes when AI generates, reasons and acts?</p>
+  </a>
+  <a class="act-card" href="#research-7">
+    <div class="act-label">7 · now</div>
+    <h4>Evaluation and measurement</h4>
+    <p>What evidence is enough?</p>
+  </a>
+</div>
+<p style="font-size: 0.9rem; color: var(--clr-text-muted); margin-bottom: 0;">See also our <a href="slides/AI_Evaluation_and_Measurement_Research_Overview.pdf">research overview slides</a>. Citations give the journal and year, or the conference and year.</p>
+</div>
+
+<h3 class="stage" id="research-1">1. Reasoning about agents <span class="stage-years">2009–2019</span></h3>
+<p class="stage-question">What can an agent know, and what can it achieve?</p>
+<p>We began with systems of interacting agents. We developed logics and model checking algorithms that establish what agents can infer from their observations, which goals they can achieve with that information, and when one agent can trust another.</p>
+<ul>
+  <li>We have made many contributions to logic reasoning in multiagent systems concerning strategy and knowledge, including strategic logics [<a href="https://cdn.aaai.org/ocs/8010/8010-36894-1-PB.pdf">KR2014</a>], [<a href="https://dl.acm.org/doi/abs/10.1145/3233769">ACM TOCL, 2018</a>], their model checking complexity [<a href="https://ebooks.iospress.nl/volumearticle/5834">ECAI2010</a>], [<a href="https://cgi.csc.liv.ac.uk/~xiaowei/papers/IJCAI2015Succinct.pdf">IJCAI2015</a>], and symbolic model checking algorithms [<a href="https://ojs.aaai.org/index.php/AAAI/article/view/8894">AAAI2014</a>], [<a href="https://link.springer.com/chapter/10.1007/978-3-642-54862-8_39">TACAS2014</a>], [<a href="https://www.sciencedirect.com/science/article/pii/S0004370215000156">Artificial Intelligence, 2015</a>], [<a href="https://dl.acm.org/doi/10.5555/2484920.2485061">AAMAS2013c</a>], [<a href="https://dl.acm.org/doi/10.5555/1838206.1838403">AAMAS2010</a>]. We also formalise several key concepts including diagnosability [<a href="https://www.ifaamas.org/Proceedings/aamas2013/docs/p853.pdf">AAMAS2013b</a>], reconfigurability [<a href="https://intranet.csc.liv.ac.uk/~xiaowei/papers/IJCAI2016Reconfigurability.pdf">IJCAI2016a</a>], correlated equilibrium [<a href="https://cgi.csc.liv.ac.uk/~xiaowei/papers/RaV.pdf">IJCAI2017</a>], normative multiagent systems [<a href="https://www.ijcai.org/Abstract/16/163">IJCAI2016b</a>], and agent communications [<a href="https://ojs.aaai.org/index.php/AAAI/article/view/10121">AAAI2016b</a>].</li>
+  <li>We also work with probabilistic systems, concerning probabilistic logics [<a href="https://ojs.aaai.org/index.php/AAAI/article/view/8214">AAAI2012a</a>], [<a href="https://intranet.csc.liv.ac.uk/~xiaowei/papers/atl_obs_aamas.pdf">AAMAS2013a</a>], their model checking [<a href="https://ojs.aaai.org/index.php/AAAI/article/view/10122">AAAI2016a</a>], [<a href="https://dl.acm.org/doi/abs/10.1145/2000378.2000399">TARK2011</a>], [<a href="https://livrepository.liverpool.ac.uk/3031029/1/0661.pdf">IJCAI2018b</a>]. We propose a logic for reasoning about cognitive trust [<a href="https://doi.org/10.1609/aaai.v31i1.11050">AAAI2017</a>], [<a href="https://dl.acm.org/doi/abs/10.1145/3329123">ACM TOCL, 2019</a>].</li>
+  <li>We also consider verification of other systems including battery prognostics [<a href="https://link.springer.com/chapter/10.1007/978-3-030-30446-1_6">SEFM2019</a>], pursuit-evasion games [<a href="https://www.ijcai.org/Proceedings/11/Papers/051.pdf">IJCAI2011</a>], [<a href="https://ojs.aaai.org/index.php/AAAI/article/view/8228">AAAI2012b</a>].</li>
+</ul>
+<p class="stage-next"><strong>What this left open.</strong> These methods assume that we can write down a model of each agent. A neural network gives us no such readable model.</p>
+
+<h3 class="stage" id="research-2">2. Verifying neural networks <span class="stage-years">since 2017</span></h3>
+<p class="stage-question">Can we prove that a learned model behaves correctly?</p>
+<p>We brought formal verification to deep neural networks. A proof covers every input in a chosen region, so it says something that no finite set of tests can.</p>
+<div class="video-row">
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/WNjUP_qL6W4" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <video width="560" height="315" controls preload="metadata"><source src="videos/4in1_combined_video_2x2.mp4" type="video/mp4"></video>
+</div>
+<ul>
+  <li>We are among the first to apply SMT-based verification to deep neural networks [<a href="https://link.springer.com/chapter/10.1007/978-3-319-63387-9_1">CAV2017</a>], further developed via game-based search [<a href="https://link.springer.com/chapter/10.1007/978-3-319-89960-2_22">TACAS2018</a>] [<a href="https://www.sciencedirect.com/science/article/pii/S0304397519304426">Theoretical Computer Sciences, 2020</a>], global optimisation [<a href="https://www.ijcai.org/proceedings/2018/0368.pdf">IJCAI2018a</a>] [<a href="https://www.ijcai.org/proceedings/2019/824">IJCAI2019</a>] [<a href="https://ojs.aaai.org/index.php/AAAI/article/view/26773">AAAI2023</a>] [<a href="https://ojs.aaai.org/index.php/AAAI/article/view/32822">AAAI-2025b</a>], and symbolic propagation [<a href="https://link.springer.com/chapter/10.1007/978-3-030-32304-2_15">SAS2019</a>] [<a href="https://dl.acm.org/doi/abs/10.1145/3368089.3417918">FSE2020</a>] [<a href="https://link.springer.com/article/10.1007/s00165-021-00548-1">Formal Aspect of Computing, 2021</a>]. We also consider statistical verification [<a href="https://link.springer.com/chapter/10.1007/978-3-030-86362-3_7">ICANN2021</a>].</li>
+  <li>Beyond CNNs, we verify recurrent neural networks [<a href="https://link.springer.com/chapter/10.1007/978-3-031-33374-3_27">PAKDD2023</a>] and deep reinforcement learning [<a href="https://arxiv.org/abs/2210.14991">IEEE RA-L, 2023b</a>] [<a href="https://arxiv.org/abs/2210.14991v2">RA-L, 2024</a>]. For learning-enabled systems, we develop verification algorithms for autonomous systems with temporal behaviour [<a href="https://livrepository.liverpool.ac.uk/3137379/">IROS2022a</a>], state estimation systems [<a href="https://ieeexplore.ieee.org/abstract/document/9340720">IROS2020</a>], and both robustness and resilience [<a href="https://arxiv.org/abs/2010.08311">Neurocomputing, 2024</a>].</li>
+  <li>We train verification-friendly neural networks whose structure makes verification tractable [<a href="https://ojs.aaai.org/index.php/AAAI/article/view/32614">AAAI-2025a</a>], and develop provable patch repair that guarantees local robustness without modifying the original network [<a href="https://doi.org/10.1109/ICSE55347.2025.00181">ICSE2025</a>].</li>
+  <li>We extend verification to large foundational models, including stable diffusion [<a href="https://arxiv.org/abs/2402.15429">ECCV2024-a</a>].</li>
+  <li>We start looking into specification languages for learning-enabled systems [<a href="https://link.springer.com/chapter/10.1007/978-3-031-17244-1_1">ICFEM2022</a>], published in full in [<a href="https://www.sciencedirect.com/science/article/pii/S2352220823000950">JLAMP, 2024</a>].</li>
+</ul>
+<p class="stage-next"><strong>What this left open.</strong> Exact verification is NP-hard and does not scale to production networks, and a proof covers only the region we chose.</p>
+
+<h3 class="stage" id="research-3">3. Testing where proof cannot reach <span class="stage-years">since 2018</span></h3>
+<p class="stage-question">How do we find the failures that we cannot rule out?</p>
+<p>We adapted software testing to neural networks, generating inputs that exercise untested behaviour and searching for realistic inputs that cause failure.</p>
+<ul>
+  <li>In parallel with DeepXplore, we adapt software testing methods to neural networks via concolic testing [<a href="https://dl.acm.org/doi/abs/10.1145/3238147.3238172">ASE2018</a>] [<a href="https://ieeexplore.ieee.org/abstract/document/8802786">ICSE2019a</a>] with structural coverage criteria [<a href="https://dl.acm.org/doi/abs/10.1145/3358233">ACM TECS, 2019</a>] [<a href="https://doi.org/10.1109/ICSE-Companion.2019.00073">ICSE2019b</a>], extended to RNNs [<a href="https://ieeexplore.ieee.org/abstract/document/9451178">IEEE Trans. Reliability, 2022</a>] and LLMs [<a href="https://aclanthology.org/2023.findings-acl.705/">ACL2023</a>] [<a href="https://arxiv.org/pdf/2309.01686.pdf">AAAI-24</a>].</li>
+  <li>We develop methods for distribution-aware adversarial testing [<a href="https://arxiv.org/abs/2205.08589">ACM TOSEM, 2023</a>], universal adversarial attacks [<a href="https://ieeexplore.ieee.org/abstract/document/9338327">ICDM2020</a>] [<a href="https://link.springer.com/article/10.1007/s10994-023-06306-z">Machine Learning, 2023</a>], poisoning attacks [<a href="https://link.springer.com/article/10.1007/s10994-021-06068-6">Machine Learning, 2021</a>], attacks on GNNs [<a href="https://link.springer.com/chapter/10.1007/978-3-031-20065-6_14">ECCV2022</a>], and imperceptible black-box textual adversarial perturbations (SCALA) [<a href="https://doi.org/10.1109/TIFS.2025.3629604">IEEE T-IFS, 2025</a>].</li>
+  <li>We study rigorous evaluation including the balance between robustness and privacy [<a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/0cdbb43e66ea08c718bc1377ce629128-Abstract-Conference.html">NeurIPS2024</a>], the limits of adversarial defences in personalised diffusion models [<a href="https://doi.org/10.1609/aaai.v40i45.41170">AAAI2026b</a>], the reliability of benchmark data, showing that up to 13% of objects in tests of unfamiliar classes belong to familiar ones [<a href="https://doi.org/10.1109/TPAMI.2025.3650695">IEEE TPAMI, 2026</a>], and testing of complex systems such as a vehicle tracking system [<a href="https://ieeexplore.ieee.org/abstract/document/9196932">ICRA2020</a>].</li>
+</ul>
+<p class="stage-next"><strong>What this left open.</strong> Testing finds failures. It does not tell us how likely the remaining ones are, or how to remove them.</p>
+
+<h3 class="stage" id="research-4">4. Robust training and statistical guarantees <span class="stage-years">since 2020</span></h3>
+<p class="stage-question">Can we make models more robust, and quantify what remains uncertain?</p>
+<p>We train models to resist small input changes, guided by generalisation bounds. Where exact proof is too costly, randomised smoothing, conformal prediction and rare-event estimation give statistical guarantees that scale further.</p>
+<div class="video-row">
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/-ftJFNVxvOQ?si=bZVEl_8paWKxM9pL" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<ul>
+  <li>We study weight correlation and its effect on generalisation [<a href="https://proceedings.neurips.cc/paper_files/paper/2020/file/f48c04ffab49ff0e5d1176244fdfb65c-Paper.pdf">NeurIPS2020</a>], and use it to interpret dropout [<a href="https://arxiv.org/abs/2201.09209">TMLR, 2022</a>]. We enhance adversarial training through second-order statistics (S²O) [<a href="https://openaccess.thecvf.com/content/CVPR2022/html/Jin_Enhancing_Adversarial_Training_With_Second-Order_Statistics_of_Weights_CVPR_2022_paper.html">CVPR2022</a>] [<a href="https://doi.org/10.1109/TPAMI.2025.3577384">IEEE TPAMI, 2025</a>], Taylor expansion [<a href="https://openaccess.thecvf.com/content/CVPR2023/html/Jin_Randomized_Adversarial_Training_via_Taylor_Expansion_CVPR_2023_paper.html">CVPR2023</a>], invariant representation-label correlation [<a href="https://ieeexplore.ieee.org/abstract/document/10969094">IEEE T-IFS, 2025</a>], fairness-aware adversarial learning [<a href="https://arxiv.org/abs/2402.17729">CVPR2024</a>] [<a href="https://openreview.net/forum?id=lW0ZndAimF">ICLR2025</a>], and graph subspace energy for GNNs [<a href="https://doi.org/10.1109/TIFS.2026.3666308">IEEE TIFS, 2026</a>].</li>
+  <li>We extend randomised smoothing to RL cumulative rewards [<a href="https://ojs.aaai.org/index.php/AAAI/article/view/30139">AAAI2024b</a>] and cooperative multi-agent RL [<a href="https://ojs.aaai.org/index.php/AAAI/article/view/26772">AAAI2023</a>], and apply conformal prediction to image retrieval with provable coverage [<a href="https://ojs.aaai.org/index.php/AAAI/article/view/34931">AAAI-2025c</a>].</li>
+  <li>We develop uncertainty estimation for 3D dense prediction [<a href="https://ieeexplore.ieee.org/abstract/document/10068211">IEEE RA-L, 2023a</a>], place recognition [<a href="https://ieeexplore.ieee.org/abstract/document/9981546">IROS2022b</a>], and semi-supervised crowd counting [<a href="https://openaccess.thecvf.com/content/ICCV2021/html/Meng_Spatial_Uncertainty-Aware_Semi-Supervised_Crowd_Counting_ICCV_2021_paper.html">ICCV2021</a>], and adversarial robustness for goal-conditioned RL [<a href="https://arxiv.org/abs/2312.07392">AAAI2024c</a>].</li>
+  <li>We propose explainable AI methods via fault localisation [<a href="https://link.springer.com/chapter/10.1007/978-3-030-58604-1_24">ECCV2020a</a>], Bayesian enhancement (BayLIME) [<a href="https://proceedings.mlr.press/v161/zhao21a.html?ref=https://githubhelp.com">UAI2021</a>], and study the interaction between XAI and robustness [<a href="https://openaccess.thecvf.com/content/ICCV2023/html/Huang_SAFARI_Versatile_and_Efficient_Evaluations_for_Robustness_of_Interpretability_ICCV_2023_paper.html">ICCV2023</a>].</li>
+</ul>
+<p class="stage-next"><strong>What this left open.</strong> These guarantees describe a model on its own. Whether a system is safe also depends on how and where it is used.</p>
+
+<h3 class="stage" id="research-5">5. From models to systems <span class="stage-years">since 2020</span></h3>
+<p class="stage-question">What evidence shows that a whole system is safe in use?</p>
+<p>We combine verification, testing and operational data into safety cases, and monitor systems while they run. This work has been applied to autonomous underwater vehicles in the SOLITUDE project.</p>
+<div class="video-row">
+  <video width="560" height="315" controls preload="metadata"><source src="videos/A_Complete_Video_1.mp4" type="video/mp4"></video>
+  <video width="560" height="315" controls preload="metadata"><source src="videos/OCC_UTY2.mp4" type="video/mp4"></video>
+</div>
+<ul>
+  <li>We are among the first to enhance existing safety assurance approaches for ML components, developing a general framework [<a href="https://link.springer.com/chapter/10.1007/978-3-030-54549-9_16">SafeCOMP2020</a>] with operational profiles [<a href="https://ieeexplore.ieee.org/abstract/document/9525540">DSN2021</a>], robustness evaluation [<a href="https://arxiv.org/abs/2205.08589">ACM TOSEM, 2023</a>], and hazard analysis [<a href="https://arxiv.org/abs/2302.10588">ITSC2023</a>], combining robustness checks with operational data to assess reliability, applied to underwater vehicles [<a href="https://dl.acm.org/doi/abs/10.1145/3570918">ACM TECS, 2023</a>]. We also combine LLMs with Systems-Theoretic Process Analysis (STPA) to automate hazard identification [<a href="https://doi.org/10.1007/978-981-96-0116-5_1">PRICAI2025</a>].</li>
+  <li>For runtime monitoring, we detect failures via uncertainty estimation [<a href="https://ieeexplore.ieee.org/abstract/document/9981546">IROS2022b</a>] [<a href="https://ieeexplore.ieee.org/abstract/document/10068211">IEEE RA-L, 2023a</a>], construct symbolic monitors from hidden layers [<a href="https://arxiv.org/abs/2403.18373">IROS2024</a>], evaluate OoD monitors [<a href="https://ieeexplore.ieee.org/abstract/document/10888258">ICASSP2025</a>], and mitigate hallucinated detections in YOLO-based systems [<a href="https://doi.org/10.1109/IROS60139.2025.11245852">IROS2025</a>].</li>
+</ul>
+<p class="stage-next"><strong>What this left open.</strong> A safety case assumes a defined task and a stable system. Generative models take open-ended instructions, and they change.</p>
+
+<h3 class="stage" id="research-6">6. Generative AI and agents <span class="stage-years">since 2023</span></h3>
+<p class="stage-question">What changes when AI systems generate, reason and act?</p>
+<p>We test what language and vision-language models really understand, build safeguards for them, and study how agents can fail or mislead when they work together.</p>
+<ul>
+  <li>We investigate LLM capabilities and limitations, including mathematical reasoning [<a href="https://arxiv.org/pdf/2309.01686.pdf">AAAI2024a</a>] [<a href="https://aclanthology.org/2023.findings-acl.705/">ACL2023</a>] [<a href="https://openreview.net/forum?id=nDvgHIBRxQ">ICLR2025</a>] and collaboration with human experts in safety analysis [<a href="https://arxiv.org/abs/2304.01246">ArXiv, 2023b</a>].</li>
+  <li>We develop the Alignment Score for evaluating chain-of-thought reasoning coherence [<a href="https://arxiv.org/abs/2511.06168">ACL2026b</a>] and Spatial-DISE for evaluating spatial reasoning in vision-language models [<a href="https://arxiv.org/abs/2510.13394">ICLR2026</a>].</li>
+  <li>We build guardrails for foundation models [<a href="https://arxiv.org/abs/2402.01822">ICML2024</a>] and develop machine unlearning to remove hazardous knowledge while preserving capability [<a href="https://arxiv.org/abs/2502.01472">NeurIPS2025</a>].</li>
+  <li>We propose training-free adaptation of programmatic agents via LLM-guided program synthesis [<a href="https://doi.org/10.1609/aaai.v40i35.40189">AAAI2026a</a>] and introduce a novel threat of cognitive collusion where colluding agents steer victim beliefs using only truthful evidence fragments [<a href="https://arxiv.org/abs/2601.01685">ACL2026a</a>, <strong>Outstanding Paper Award</strong>].</li>
+  <li>We address deepfake detection with joint detection, localisation, and explanation [<a href="https://openaccess.thecvf.com/content/CVPR2025/html/Huang_SIDA_Social_Media_Image_Deepfake_Detection_Localization_and_Explanation_with_CVPR_2025_paper.html">CVPR2025</a>] and study the limitations of adversarial defences in personalised text-to-image generation [<a href="https://doi.org/10.1609/aaai.v40i45.41170">AAAI2026b</a>].</li>
+</ul>
+<p class="stage-next"><strong>What this left open.</strong> Agents that say only true things can still mislead, and safeguards tested on one version may not hold for the next. The open question is what our evidence can establish.</p>
+
+<h3 class="stage" id="research-7">7. AI evaluation and measurement <span class="stage-years">now</span></h3>
+<p class="stage-question">How much evidence is enough to establish that an AI system behaves as intended?</p>
+<p>Tests reveal how a system behaves, and proofs show what follows from a rule, but neither tells us by itself which rule the user intended. We ask what information is necessary and sufficient to establish that an AI system behaves as intended, and what is the least costly way for an agent to meet a given risk limit, for example by asking the sender a clarifying question instead of running more tests.</p>
+<p>This brings the two ends of our work together: reasoning about what agents can know (stage 1), and measuring how systems behave (stages 2 to 6).</p>
+<ul>
+  <li><strong>Intention identification</strong>: when are two intentions indistinguishable from the evidence, and how many questions separate them? We have bounded this for learning temporal rules [<a href="https://arxiv.org/abs/2611.17866">ArXiv, 2026</a>].</li>
+  <li><strong>Evaluation awareness</strong>: what can test results establish if an agent recognises that it is being evaluated and changes its behaviour?</li>
+  <li><strong>Compositional safety</strong>: which facts about interactions let us extend guarantees about individual agents to a team? Agents can coordinate true statements to mislead another model [<a href="https://arxiv.org/abs/2601.01685">ACL2026a</a>], so checking each statement is not enough.</li>
+  <li><strong>Evidence transfer</strong>: after a model is fine-tuned, unlearns facts [<a href="https://arxiv.org/abs/2502.01472">NeurIPS2025</a>], merges parameters [<a href="https://aclanthology.org/2026.findings-emnlp.1943/">EMNLP Findings, 2026</a>] or has its program revised [<a href="https://doi.org/10.1609/aaai.v40i35.40189">AAAI2026a</a>], which proofs and test results still apply, and how much new evidence is needed?</li>
+  <li><strong>Rare agent failures</strong>: in The Alignment Project, supported by the UK AI Security Institute and EPSRC, we adapt rare-event estimation [<a href="https://openaccess.thecvf.com/content/ICCV2023/html/Huang_SAFARI_Versatile_and_Efficient_Evaluations_for_Robustness_of_Interpretability_ICCV_2023_paper.html">ICCV2023</a>] to estimate how often agents deceive people or bypass safeguards. In RobustifAI we test these ideas in autonomous driving, a care robot and a security operations centre.</li>
+</ul>
+
+<h3 class="stage">Textbook and surveys</h3>
+<ul>
+  <li>We published a textbook [<a href="https://link.springer.com/book/10.1007/978-981-19-6814-3">Machine Learning Safety, Springer 2023</a>], providing a comprehensive treatment of safety across machine learning algorithms.</li>
+  <li>We have produced several surveys covering DNN safety [<a href="https://www.sciencedirect.com/science/article/abs/pii/S1574013719302527">Computer Survey Review, 2020</a>], adversarial robustness [<a href="https://dl.acm.org/doi/abs/10.1145/3459637.3482029">CIKM2021</a>], verification and validation for robotics [<a href="https://www.mdpi.com/2218-6581/10/2/67">Robotics, 2021</a>] and multiagent systems [<a href="https://content.iospress.com/articles/ai-communications/aic220128">AI Communications, 2022</a>], LLM safety [<a href="https://link.springer.com/content/pdf/10.1007/s10462-024-10824-0.pdf">Artificial Intelligence Review, 2024</a>] [<a href="https://doi.org/10.1007/s10462-025-11389-2">Artificial Intelligence Review, 2025</a>], and diffusion model trustworthiness [<a href="https://doi.org/10.1016/j.inffus.2026.104264">Information Fusion, 2026</a>] [<a href="https://doi.org/10.1016/j.cosrev.2026.100900">Computer Science Review, 2026</a>].</li>
+</ul>
+
+<h3 class="stage">Applications and related work</h3>
+<ul>
+  <li>We conduct research on AI applications including medical imaging [<a href="https://arxiv.org/abs/2110.14775">BMVC2021</a>], [<a href="https://ieeexplore.ieee.org/abstract/document/9594842">IEEE Trans. Medical Imaging, 2021</a>], [<a href="https://link.springer.com/chapter/10.1007/978-3-030-58598-3_12">ECCV2020b</a>], [<a href="https://link.springer.com/chapter/10.1007/978-3-030-59719-1_35">MICCAI2020</a>], driving manoeuvres [<a href="https://ieeexplore.ieee.org/abstract/document/8967779">IROS2019</a>], person re-identification [<a href="https://www.sciencedirect.com/science/article/pii/S0031320322000966">Pattern Recognition, 2022</a>], multiagent decentralised control [<a href="https://arxiv.org/abs/2302.01728">AAMAS2023</a>], transportation counting [<a href="https://ieeexplore.ieee.org/abstract/document/9990574">IEEE Trans. ITS, 2023</a>], general game playing [<a href="https://proceedings.kr.org/2022/46/">KR2022</a>], [<a href="https://www.ifaamas.org/Proceedings/aamas2022/pdfs/p1607.pdf">AAMAS2022</a>], and geometry problems [<a href="https://browse.arxiv.org/pdf/2308.02823.pdf">ACMMM2023</a>].</li>
+  <li>More recent application contributions include zero-shot learning via diffusion-enhanced visual-semantic correlation (ZeroDiff) [<a href="https://openreview.net/forum?id=wy9FRV8O5s">ICLR2025</a>], interactive segmentation [<a href="https://doi.org/10.1016/j.patcog.2025.112217">Pattern Recognition, 2026a</a>], few-shot class-incremental learning [<a href="https://doi.org/10.1016/j.patcog.2025.112352">Pattern Recognition, 2026b</a>], weakly supervised semantic segmentation via contrastive prompt clustering [<a href="https://doi.org/10.1016/j.eswa.2026.131880">Expert Systems with Applications, 2026</a>], and transfer learning for airborne multi-spectral image classification [<a href="https://doi.org/10.1016/j.sigpro.2025.110358">Signal Processing, 2026</a>].</li>
+  <li>We also study energy efficiency via spiking neural networks [<a href="https://www.frontiersin.org/articles/10.3389/fnins.2022.759900/full">Frontier in Neuroscience, 2022</a>] [<a href="https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2025.1522788/full">Frontier in Neuroscience, 2024</a>] and privacy-preserving distributed learning [<a href="https://arxiv.org/pdf/2402.01546">IEEE Internet of Things, 2024</a>].</li>
+</ul>
+
+</div>
+
+<!-- ── PUBLICATIONS ── -->
+<div id="Publications" class="tabcontent" role="tabpanel" aria-labelledby="tab-pubs">
+
+<h2>Open-Source Tools &amp; Software</h2>
+<p>These aren't just papers — they are open-source tools used by other research groups. All available at <a href="https://github.com/TrustAI/">github.com/TrustAI</a>.</p>
+<div class="tools-grid">
+  <div class="tool-card">
+    <h4><a href="https://github.com/VeriDeep/DLV">DLV</a></h4>
+    <p>DNN verification via SMT. Layer-by-layer exhaustive search for adversarial examples. Foundational tool from our CAV 2017 paper (970+ citations).</p>
+  </div>
+  <div class="tool-card">
+    <h4><a href="https://github.com/TrustAI/DeepConcolic">DeepConcolic</a></h4>
+    <p>Concolic testing for DNNs. Structural coverage criteria (neuron, condition, MC/DC), distribution-aware adversarial testing. Extended to RNNs, GNNs, and LLMs.</p>
+  </div>
+  <div class="tool-card">
+    <h4><a href="https://github.com/TrustAI/">TrustAI</a></h4>
+    <p>Open-source toolkit for safety and trustworthiness of deep learning systems. Includes DeepGame, L0-TRE, and other tools from published papers.</p>
+  </div>
+  <div class="tool-card">
+    <h4><a href="http://www.cse.unsw.edu.au/~mck/">MCK</a></h4>
+    <p>Model checker for verifying autonomous multiagent systems, with support for epistemic and strategic reasoning.</p>
+  </div>
+</div>
+
+<h2>Publications</h2>
+<p><a href="https://scholar.google.co.uk/citations?user=X4fLCCIAAAAJ&hl=en">Google Scholar</a> &nbsp;|&nbsp; <a href="https://dblp.uni-trier.de/pid/60/5414-1.html">dblp</a></p>
+
+<h2>TrustAI: Tool Demos</h2>
+
+<h3>DeepConcolic (<a href="https://github.com/TrustAI/DeepConcolic">Github repository</a>)</h3>
+<div class="video-row">
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/rliynbhoNLM" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+<p>Related Publications:</p>
+<ul>
+  <li>Testing Deep Neural Networks. <a href="https://arxiv.org/abs/1803.04792">arXiv</a></li>
+  <li>Concolic testing for deep neural networks. <a href="https://dl.acm.org/citation.cfm?doid=3238147.3238172">ASE2018</a></li>
+  <li>DeepConcolic: testing and debugging deep neural networks. <a href="https://ieeexplore.ieee.org/document/8802786">ICSE2019</a></li>
+  <li>Structural Test Coverage Criteria for Deep Neural Networks. <a href="https://ieeexplore.ieee.org/document/8802786">ACM TECS</a></li>
+</ul>
+
+<h3>Reliability validation of a learning-enabled dynamic tracking system (<a href="https://github.com/xiaoweih/wami-detector-verification">Github repository</a>)</h3>
+<div class="video-row">
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/5DIBE2a388Q" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+<p>Related Publications:</p>
+<ul>
+  <li>Reliability Validation of Learning Enabled Vehicle Tracking. <a href="https://arxiv.org/abs/2002.02424">arXiv</a></li>
+</ul>
+
+<h3>PRODeep: a platform for robustness verification of deep neural networks</h3>
+<div class="video-row">
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/Nu-iQkJXmeM" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
+<h3>testRNN (<a href="https://github.com/TrustAI/testRNN">Github repository</a>)</h3>
+<div class="video-row">
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/oaDsyZld4cw" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+<p>Related Publications:</p>
+<ul>
+  <li>Test Metrics for Recurrent Neural Networks. <a href="https://arxiv.org/abs/1911.01952">arXiv</a></li>
+</ul>
+
+</div>
+
+<!-- ── INVITED TALKS ── -->
+<div id="Talks" class="tabcontent" role="tabpanel" aria-labelledby="tab-talks">
+
+<h2>Recent Invited Talks, Seminars, and Panel Discussions</h2>
+<ul>
+  <li>(12/2026) Talk on "Assuring Agentic AI: What Can We Certify?" at CSRSE2026, Hangzhou, China.</li>
+  <li>(11/2026) Keynote talk on "Lying with Truths: From Multi-Agent Belief Manipulation to Grounded Continuation" at <a href="https://icfem2026.github.io/">ICFEM2026</a>, Southampton, UK (joint keynote with <a href="https://fmasworkshop.github.io/FMAS2026/">FMAS2026</a>). <a href="slides/ICFEM2026slides.pdf">Slides</a>.</li>
+  <li>(04/2026) Seminar on "Robustness Certification of AI and GenAI" at Vanderbilt University.</li>
+  <li>(09/2025) Keynote talk on "my road to trustworthy AI" at <a href="https://www.waise.org/keynote">WAISE2025</a>.</li>
+  <li>(09/2025) Mini-course on "Techniques for Certifying Robustness in Modern Neural Networks" at the <a href="https://staging.aisec-summerschool.cysec.wien">"Summer School on Artificial Intelligence and Cybersecurity"</a>, TU Wien, Vienna, Austria.</li>
+  <li>(04/2025) Talk on "Robustness Certification of Deep Learning" at MBZUAI.</li>
+  <li>(10/2022) Invited talk to ICFEM2022.</li>
+  <li>(06/2022) Invited talk on "Is Deep Learning Certifiable at all?" to TAI-RM2022 workshop and to the SAE G-34/EUROCAE WG-114 Technical Talk.</li>
+  <li>(03/2022) Talk at Université Grenoble Alpes on "Machine Learning Safety (and Security)"</li>
+  <li>(08/2021) Tutorial at IJCAI'2021 on "Towards Robust Deep Learning Models: Verification, Falsification, and Rectification". <a href="https://tutorial-ijcai.trustai.uk">Website</a>.</li>
+  <li>(05/2021) Talk to the <a href="https://www.perspicuous-computing.science/">Center For Perspicuous Computing (CEPC)</a> colloquium.</li>
+  <li>(05/2021) Talk on "safety and reliability of deep learning" to <a href="https://hycodev.com/VARS2021/">VARS'20</a>.</li>
+  <li>(08/2020) Lectures on verification of neural networks at Summer School Marktoberdorf 2020.</li>
+  <li>(05/2020) Invited talk at University of Exeter.</li>
+  <li>(03/2020) Invited talk at MMB2020 on "Safety Certification of Deep Learning".</li>
+  <li>(04/2019) Talk to <a href="https://www.liverpool.ac.uk/~cmit/SIAM_Conference/">Liverpool Early Career Researcher Conference on Data Science, Machine Learning and AI</a>.</li>
+  <li>(09/2018) Talk at Nanjing University. <a href="slides/testing_DNN.pdf">slides</a>.</li>
+  <li>(07/2018) Talk at Imperial College. <a href="slides/verification_Lipschitz.pdf">slides</a>.</li>
+  <li>(04/2018) Invited talk at ETAPS workshop <a href="https://fomlas2018.fortiss.org">FOMLAS2018</a> on "Verification and Testing of Deep Learning".</li>
+  <li>(01/2018) Invited panel discussion at <a href="https://www.erts2018.org/">ERTS 2018</a>, Toulouse, France.</li>
+  <li>(04/2018) Invited talk at ETAPS 2018, Thessaloniki, Greece.</li>
+  <li>(01/2018) Invited talk and panelist at SciTech2018, AIAA.</li>
+  <li>(12/2017) Invited talk on Verification of Robotics and Autonomous Systems, Beijing. <a href="slides/verification_DNN.pdf">slides</a>.</li>
+  <li>(09/2017) Invited talk to <a href="http://avm2017.inf.mit.bme.hu">AVM2017</a>, Visegrad, Hungary. <a href="slides/verification_autonomous_system.pdf">slides</a>.</li>
+  <li>(11/2015) Talk on "Reasoning About Trust in Autonomous Multiagent Systems", University of Oxford.</li>
+</ul>
+
+</div>
+
+<!-- ── FUNDING ── -->
+<div id="Funding" class="tabcontent" role="tabpanel" aria-labelledby="tab-funding">
+
+<h2>Funding &amp; Grants</h2>
+
+<h3>Current Projects</h3>
+
+<div class="funding-item">
+  <strong>Robustifying Generative AI through Human-Centric Integration of Neural and Symbolic Methods</strong>
+  <div class="funding-meta">Role: PI · EU Horizon · 2025–2028 · <a href="https://cgi.csc.liv.ac.uk/~acps/projects/RobustifAI.html">More Info</a> · <a href="https://robustifai.eu">Website</a></div>
+</div>
+
+<div class="funding-item">
+  <strong>Rare Event Estimation Algorithms for AI Agents</strong>
+  <div class="funding-meta">Role: PI · <a href="https://www.aisi.gov.uk/grants">The Alignment Project</a> (UK AI Security Institute / EPSRC) · 2026–2027</div>
+</div>
+
+<h3>Completed Projects</h3>
+
+<div class="funding-item">
+  <strong>ARRES FORECAST: an AI-driven platform to predict road defect evolution</strong>
+  <div class="funding-meta">Role: PI (with Robotiz3D) · Innovate UK · 2024–2025 · <a href="https://cgi.csc.liv.ac.uk/~acps/projects/ARRES.html">More Info</a></div>
+</div>
+
+<div class="funding-item">
+  <strong>Utilising generative AI (LLMs) for searching technical documentation in a cyber-secure environment</strong>
+  <div class="funding-meta">Role: PI (with Ronghui Mu) · AKT funded · 2024 · <a href="https://cgi.csc.liv.ac.uk/~acps/projects/AKT-Leonardo.html">More Info</a></div>
+</div>
+
+<div class="funding-item">
+  <strong>An Ethical and Robust AI Development Framework: Assessing Correctness and Detecting Fakes</strong>
+  <div class="funding-meta">Role: Co-I (PI: Dr Guangliang Cheng) · DSO funded · 2024–2025 · <a href="https://cgi.csc.liv.ac.uk/~acps/projects/DSO2024.html">More Info</a></div>
+</div>
+
+<div class="funding-item">
+  <strong>A literature review on "Safeguarding LLMs"</strong>
+  <div class="funding-meta">Role: Co-I (PI: Dr Yi Dong, with Dr Ronghui Mu) · Alan Turing funded · 2024 · <a href="https://cgi.csc.liv.ac.uk/~acps/projects/guardrail2024.html">More Info</a></div>
+</div>
+
+<div class="funding-item">
+  <strong>CRoCS: Certified Robust and Scalable Autonomous Operation in Cyber Space</strong>
+  <div class="funding-meta">Role: PI (with Alan Marshall, Valerio Selis, Ronghui Mu) · Alan Turing Institute · 2023–2024 · <a href="https://cgi.csc.liv.ac.uk/~acps/projects/CRoCS.html">More Info</a></div>
+</div>
+
+<div class="funding-item">
+  <strong>SPACE: fully decentralised distributed learning for tradeoff of privacy, accuracy, communication complexity, and efficiency</strong>
+  <div class="funding-meta">Role: PI (with Xingyu Zhao, Yi Dong) · Innovate UK · 2022–2023 · <a href="https://cgi.csc.liv.ac.uk/~acps/projects/SPACE.html">More Info</a></div>
+</div>
+
+<div class="funding-item">
+  <strong>SOLITUDE: Safety Argument for Learning-enabled Autonomous Underwater Vehicles</strong>
+  <div class="funding-meta">Role: PI (with Xingyu Zhao, Simon Maskell, Sven Schewe, Sen Wang) · Dstl · 2020–2022 · <a href="https://cgi.csc.liv.ac.uk/~acps/projects/SOLITUDE.html">More Info</a></div>
+</div>
+
+<div class="funding-item">
+  <strong>FOCETA — Foundations for Continuous Engineering of Trustworthy Autonomy</strong>
+  <div class="funding-meta">Role: Liverpool lead (with Sven Schewe) · EU H2020 · 2020–2023 · <a href="https://cgi.csc.liv.ac.uk/~acps/projects/FOCETA.html">More Info</a></div>
+</div>
+
+<div class="funding-item">
+  <strong>EnnCore: End-to-End Conceptual Guarding of Neural Architectures</strong>
+  <div class="funding-meta">Role: Liverpool lead · EPSRC · 2021–2024 · <a href="https://cgi.csc.liv.ac.uk/~acps/projects/EnnCore.html">More Info</a></div>
+</div>
+
+<div class="funding-item">
+  <strong>MBDA &amp; WSTC project on "Adaptive &amp; reactive mission execution"</strong>
+  <div class="funding-meta">Role: PI (with Jason Ralph, Simon Maskell) · 2019–2020</div>
+</div>
+
+<div class="funding-item">
+  <strong>Dstl PhD studentship on "Statistical Approach to Assess the Trustworthiness of Robotics and AI"</strong>
+  <div class="funding-meta">Role: PI · 2020–2024</div>
+</div>
+
+<div class="funding-item">
+  <strong>Test Coverage Metrics for Artificial Intelligence — v2.0</strong>
+  <div class="funding-meta">Role: PI (with Simon Maskell, Sven Schewe) · Dstl · 2019–2021 · <a href="https://cgi.csc.liv.ac.uk/~acps/projects/TCM.html">More Info</a></div>
+</div>
+
+<div class="funding-item">
+  <strong>Test Coverage Metrics for Artificial Intelligence</strong>
+  <div class="funding-meta">Role: PI (with Simon Maskell, Sven Schewe, Daniel Kroening) · Dstl · 2018–2019 · <a href="https://cgi.csc.liv.ac.uk/~acps/projects/TCM.html">More Info</a></div>
+</div>
+
+<div class="funding-item">
+  <strong>EPSRC ORCA (Offshore Robotics for Certification of Asset) Hub</strong>
+  <div class="funding-meta">Co-I (PI at Liverpool: Michael Fisher, with Mike Jump) · EPSRC · 2017–2021</div>
+</div>
+
+<div class="funding-item">
+  <strong>EPSRC 2018 Vacation Bursary Programme project</strong>
+  <div class="funding-meta">Role: PI · 2018</div>
+</div>
+
+<div class="funding-item">
+  <strong>KTP Project with Kadfire</strong>
+  <div class="funding-meta">Role: Co-I · 2017–2019</div>
+</div>
+
+<div class="funding-item">
+  <strong>Lockey Grant, Oxford University</strong>
+  <div class="funding-meta">Role: PI · 2015</div>
+</div>
+
+</div>
+
+<!-- ── SERVICE ── -->
+<div id="Service" class="tabcontent" role="tabpanel" aria-labelledby="tab-service">
+
+<h2>Community Leadership</h2>
+<ul>
+  <li><strong>Workshops</strong> — Co-chairing <a href="https://www.aisafetyw.org">AISafety@IJCAI</a> and <a href="https://safeai.webs.upv.es">SafeAI@AAAI</a> every year since 2019</li>
+  <li><strong>Turing Interest Group</strong> — Co-organising <a href="https://www.turing.ac.uk/research/interest-groups/neuro-symbolic-ai">Neuro-Symbolic AI</a> at the Alan Turing Institute</li>
+  <li><strong>Standards</strong> — SAE G-34/EUROCAE WG-114 (aviation AI)</li>
+  <li><strong>Major Consortium</strong> — Coordinating <a href="https://robustifai.eu">RobustifAI</a> (EU Horizon, €9.3M, 18 partners, 11 countries)</li>
+  <li><strong>Textbook</strong> — <a href="https://link.springer.com/book/10.1007/978-981-19-6814-3">Machine Learning Safety</a> (Springer, 2023): 64,000+ accesses as of October 2026, used in courses worldwide</li>
+  <li><strong>UK-US PETs Prize</strong> — Stage 1 winner; "Novel Modelling/Design" special recognition at Stage 2</li>
+</ul>
+
+<h2>Program Committee Roles</h2>
+<p>I frequently serve as an area chair and senior program committee member for top AI and machine learning conferences.</p>
+
+<h2>Key Departmental Administrative Roles</h2>
+<p>At the University of Liverpool:</p>
+<ul>
+  <li>Head of Artificial Intelligence, School of Computer Science and Informatics (2025–2026)</li>
+  <li>Research Lead, School of Electrical Engineering, Electronics and Computer Science (2022–2025)</li>
+  <li>Undergraduate Admission Tutor</li>
+  <li>REF review panel member</li>
+</ul>
+
+</div>
+
+<!-- ── RESEARCH GROUP ── -->
+<div id="Group" class="tabcontent" role="tabpanel" aria-labelledby="tab-group">
+
+<h2>Open Positions</h2>
+<p>Please check the Home tab for current openings. We have funded positions via <a href="https://robustifai.eu">RobustifAI</a> (EU Horizon) and AISI (EPSRC).</p>
+
+<h2>Current Members</h2>
+<h3>PhD Researchers</h3>
+<ul class="member-list">
+  <li>Mr Jinwei Hu <span class="member-period">12/2023 –</span></li>
+  <li>Ms Amal Alotaibi <span class="member-period">2025 –</span></li>
+  <li>Mr Qisong He <span class="member-period">2025 –</span></li>
+  <li>Mr Xinmiao Huang <div class="member-topic">Neural-symbolic generative AI</div><span class="member-period">11/2024 –</span></li>
+  <li>Ms Yifan Su <span class="member-period">01/2025 –</span></li>
+  <li>Yangfan Mou</li>
+</ul>
+
+<p>If you are interested in doing a PhD in relevant research areas with me, please feel free to contact me. Funding options at King's are listed under "For Prospective Students" on the Home tab.</p>
+
+<h3>Postdocs</h3>
+<ul class="member-list">
+  <li>Dr Yingjie Wang <span class="member-period">2025 –</span></li>
+  <li>Dr Changshun Wu</li>
+</ul>
+
+<h2>Alumni</h2>
+<p>Our 10+ PhD graduates and postdocs now hold faculty and research positions at Exeter, Southampton, Warwick, Manchester, Imperial College London, MBZUAI, Purple Mountain Laboratories, and other institutions worldwide.</p>
+
+<h3>PhD Graduates (including those completing their theses)</h3>
+<ul class="member-list">
+  <li>Ms Sahar Alzahrani (co-supervisors: Prof Sven Schewe, Dr Chao Huang) <div class="member-topic">Verification of Deep Learning</div><span class="member-period">started 01/2022</span></li>
+  <li><a href="https://williamwu96.github.io/">Mr Sihao Wu</a> (co-supervisors: Dr Xingyu Zhao, Dr Xinping Yi) <div class="member-topic">Deep Reinforcement Learning Safety</div><span class="member-period">started 12/2021</span></li>
+  <li>Mr Yi Qi (co-supervisor: <a href="https://x-y-zhao.github.io">Dr Xingyu Zhao</a>) <div class="member-topic">Safety Assurance for Learning</div><span class="member-period">started 10/2021</span></li>
+  <li>Ms Emese Thamo (co-supervisor: <a href="http://pcwww.liv.ac.uk/~goulerma/web_site_files/Yannis_Site/About_Me.html">Dr Yannis Goulermas</a>) <div class="member-topic">Improving the Safety of Deep Reinforcement Learning Algorithms by Making Them More Interpretable</div><span class="member-period">10/2018 – (writing up)</span></li>
+  <li>Mr Kaiwen Cai (co-supervisor: <a href="https://cgi.csc.liv.ac.uk/~shanluo/">Dr. Shan Luo</a>) <div class="member-topic">Autonomous cyber physical systems</div><span class="member-period">10/2020–07/2024, now at Li Auto</span></li>
+  <li><a href="https://scholar.google.com/citations?user=-Ji_VmkAAAAJ&hl=en">Mr Dengyu Wu</a> (co-supervisor: <a href="https://sites.google.com/site/xinpingyi00/">Dr. Xinping Yi</a>) <div class="member-topic">Energy efficient deep learning</div><span class="member-period">10/2019–07/2024, now postdoc at King's College London</span></li>
+  <li><a href="https://scholar.google.com.au/citations?user=CX7Abw0AAAAJ&hl=zh-CN">Ms Peipei Xu</a> (co-supervisor: <a href="http://cgi.csc.liv.ac.uk/~frank/">Prof. Frank Wolter</a>) <div class="member-topic">Verification of deep learning</div><span class="member-period">06/2019–07/2024, now a postdoc</span></li>
+  <li>Ms Amany Alshareef (co-supervisor: <a href="http://cgi.csc.liv.ac.uk/~sven/">Prof. Sven Schewe</a>) <div class="member-topic">Testing deep learning</div><span class="member-period">03/2019–12/2023</span></li>
+  <li><a href="https://scholar.google.com/citations?user=n_cu7jwAAAAJ&hl=en">Dr Gaojie Jin</a> (co-supervisor: <a href="https://sites.google.com/site/xinpingyi00/">Dr. Xinping Yi</a>) <div class="member-topic">Reliable Deep Neural Networks with Randomised Weights</div><span class="member-period">03/2019–07/2023, now at University of Exeter</span></li>
+  <li><a href="https://scholar.google.com/citations?user=qwqKoMAAAAAJ&hl=en">Dr Wei Huang</a> (co-supervisor: Prof. Shang-Hong Lai, NTHU Taiwan) <div class="member-topic">Verification and Validation of Machine Learning Safety</div><span class="member-period">02/2019–07/2023, now at Purple Mountain Laboratories</span></li>
+</ul>
+
+<h3>Research Assistants</h3>
+<ul class="member-list">
+  <li>Siqi Song</li>
+  <li>Mr Tianle Zhang <span class="member-period">2023–2024</span></li>
+  <li>Dr Yanghao Zhang <span class="member-period">2022–2024, now postdoc at Imperial College London</span></li>
+</ul>
+
+<h3>Former Postdocs</h3>
+<ul class="member-list">
+  <li><a href="https://scholar.google.com/citations?user=VC4UZ4AAAAAJ&hl=en">Dr Rajarshi Roy</a> <span class="member-period">2025–2026</span></li>
+  <li><a href="https://mrh996.github.io/ronghui/">Dr Ronghui Mu</a> <span class="member-period">2023–2024, now permanent lecturer at University of Exeter</span></li>
+  <li><a href="https://sites.google.com/view/qiyitang/">Dr Qiyi Tang</a> <span class="member-period">2021–2022, now permanent lecturer at University of Liverpool</span></li>
+  <li><a href="https://scholar.google.com/citations?user=p3ZEukYAAAAJ&hl=en">Dr Yi Dong</a> <span class="member-period">2021–2023, now permanent at University of Southampton</span></li>
+  <li><a href="https://scholar.google.com/citations?hl=en&user=SzEBdA8AAAAJ">Dr Xingyu Zhao</a> <span class="member-period">2021, now permanent at University of Warwick</span></li>
+  <li>Dr Nicolas Berthier <span class="member-period">2019–2021</span></li>
+  <li><a href="https://scholar.google.com/citations?user=Qbb5pBUAAAAJ&hl=en">Dr Youcheng Sun</a> <span class="member-period">2018–2019, now permanent at University of Manchester</span></li>
+</ul>
+
+<h2>Visitors</h2>
+<ul>
+  <li>Dr Chen Zhang, China University of Mining and Technology. 12/2019–11/2020</li>
+  <li>Mr Zhixuan Xu, Renmin University of China. 10/2019–10/2020</li>
+  <li>Mr Francesco Crecchi, University of Pisa, Italy. 04/2019–06/2019</li>
+</ul>
+
+</div>
+
+<!-- ── READING GROUP ── -->
+<div id="activities" class="tabcontent" role="tabpanel" aria-labelledby="tab-reading">
+
+<p>The "Robotics and Artificial Intelligence" Reading Group holds a weekly meeting where one member gives a 30–40 minute talk — discussing their own papers, papers from other research groups, or topics of interest. This is followed by Q&amp;A and group discussion.</p>
+
+<h2>Membership</h2>
+<p>Anyone can join by request. If you are interested, please feel free to drop me a message.</p>
+
+<h2>Venue &amp; Meeting Time</h2>
+<p>Meetings are held weekly, both in-person and via <a href="https://liverpool-ac-uk.zoom.us/j/5095221663?pwd=c1JzWTRtWGN1SWtWZUQ3S1llNThQUT09">Zoom</a> (hybrid). Tuesday 11:00–12:00, UK time.</p>
+
+<h2>Talk Schedule</h2>
+<p>Please refer to the <a href="https://cgi.csc.liv.ac.uk/~acps/readinggroup.html">TACPS lab reading group page</a> for detailed schedule information.</p>
+
+</div>
+
+<!-- ── TEACHING ── -->
+<div id="Teaching" class="tabcontent" role="tabpanel" aria-labelledby="tab-teaching">
+
+<h2>Teaching</h2>
+<p>At the University of Liverpool:</p>
+<ul>
+  <li>Semester 1, 2018–2026. Undergraduate, Second Year. <a href="ai.html">Advanced Artificial Intelligence.</a>
+    <ul>
+      <li>Teaching materials available at GitHub: <a href="https://github.com/xiaoweih/AISafetyLectureNotes">AI Safety Lecture Notes</a></li>
+    </ul>
+  </li>
+  <li>Semester 2, 2017/2018. Undergraduate, Second Year. Principles of Computer Game Design and Implementation</li>
+</ul>
+
+</div>
+
+</main>
+
+<footer class="site-footer">
+  &copy; Xiaowei Huang · King's College London
+</footer>
+
+<script>
+function openPage(pageName, elmnt) {
+  // Hide all tab content
+  document.querySelectorAll('.tabcontent').forEach(el => {
+    el.classList.remove('active');
+  });
+  // Deactivate all tab buttons
+  document.querySelectorAll('.tablink').forEach(el => {
+    el.classList.remove('active');
+    el.setAttribute('aria-selected', 'false');
+  });
+  // Show selected tab and activate button
+  document.getElementById(pageName).classList.add('active');
+  elmnt.classList.add('active');
+  elmnt.setAttribute('aria-selected', 'true');
+  // Scroll to top of content
+  window.scrollTo({ top: document.querySelector('.tab-nav-wrapper').offsetTop, behavior: 'smooth' });
+}
+
+// Auto-update citation and access stats from stats.json (generated by update_stats.py)
+fetch('stats.json').then(r => r.json()).then(data => {
+  const fmt = n => n >= 1000 ? Math.floor(n / 100) * 100 : n;
+  const fmtDate = iso => {
+    const d = new Date(iso + 'T00:00:00');
+    return d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+  };
+  if (data.citations) {
+    document.getElementById('stat-citations').textContent = fmt(data.citations).toLocaleString() + '+';
+    document.getElementById('stat-date-citations').textContent = fmtDate(data.updated);
+  }
+  if (data.accesses) {
+    document.getElementById('stat-accesses').textContent = fmt(data.accesses).toLocaleString() + '+';
+    document.getElementById('stat-date-accesses').textContent = fmtDate(data.updated);
+  }
+}).catch(() => { /* stats.json not available — keep hardcoded fallback values */ });
+</script>
+
+</body>
+</html>
