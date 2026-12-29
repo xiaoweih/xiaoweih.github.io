@@ -490,16 +490,16 @@
 <!-- ── HOME ── -->
 <div id="Home" class="tabcontent active" role="tabpanel" aria-labelledby="tab-home">
 
-<p>I am an AI+ Professor at King's College London, in King's Institute for Artificial Intelligence and the Department of Informatics. I work on <strong>AI verification and measurement</strong>: what we can prove about an AI system, what we can only measure, and how to combine the two into evidence that it can be trusted. I do this with clinicians, engineers and social scientists, because what counts as safe depends on where a system is used.</p>
+<p>I am an AI+ Professor at King's College London, in King's Institute for Artificial Intelligence and the Department of Informatics. I work on <strong>AI verification and measurement</strong>: what we can prove about an AI system, what we can learn by measuring it, and how to combine the two into evidence that it can be trusted. I do this with clinicians, engineers and social scientists, because what counts as safe depends on where a system is used.</p>
 
 <p>Before King's, I was Professor of Computer Science at the University of Liverpool (2017–2026), where I founded the <a href="https://cgi.csc.liv.ac.uk/~acps/index.html">Trustworthy Autonomous Cyber-Physical Systems (TACPS) Laboratory</a> and served as Head of Artificial Intelligence. Earlier, I worked at <a href="https://www.cs.ox.ac.uk">the University of Oxford</a> and <a href="http://www.cse.unsw.edu.au">the University of New South Wales</a>.</p>
 
 <h2>Research</h2>
 <p><strong>How can we know that an AI system does what people intend, and how much evidence is enough?</strong></p>
 
-<p>AI systems are beginning to act on our behalf, yet we still judge them mainly by test scores. A system can pass every test, and provably satisfy its specification, and still not do what its user meant. My long-term ambition is a <strong>unified science of AI verification and measurement</strong>, in which proofs and test results count towards the same judgement of risk. Before we rely on an AI system, we should be able to say what it is meant to do, how strong the evidence is that it does so, and what risk remains.</p>
+<p>AI systems are beginning to act on our behalf, yet we still judge them mainly by test scores. A system can pass every test, and provably satisfy its specification, and still not do what its user meant. My long-term ambition is a <strong>unified science of AI verification and measurement</strong>, in which each strengthens the other: measurement checks that the assumptions behind a proof hold in practice, and proof shows how far a measurement can be trusted. Before we rely on an AI system, we should be able to say what it is meant to do, how strong the evidence is that it does so, and what risk remains.</p>
 
-<p>This science should lead to practice. Now is the time to develop a way to certify AI agents, whether they act in software, in the physical world or alongside people: in a security operations centre, on the road or in a hospital. Certification would tell users and regulators what an agent may do, what evidence supports it, when it must stop and ask, and when a change means it has to be checked again.</p>
+<p>A practical goal is to certify AI agents, whether they act in software, in the physical world or alongside people: in a security operations centre, on the road or in a hospital. Certification would tell users and regulators what an agent may do, what evidence supports it, when it must stop and ask, and when a change means it has to be checked again.</p>
 
 <p>Our work builds on many years of research on making AI <strong>certifiably safe</strong>. My group published one of the first methods for verifying deep neural networks (DLV, 2017). The main techniques we develop are:</p>
 <ul>
@@ -726,6 +726,8 @@
 
 <h3 class="stage" id="research-7">7. AI verification and measurement <span class="stage-years">now</span></h3>
 <p class="stage-question">How much evidence is enough to establish that an AI system behaves as intended?</p>
+<p>Our early work on verification (stage 2) asked whether a trained network meets a given specification. Now the specification may be unknown, and the system and its environment keep changing, so we ask what can still be guaranteed.</p>
+
 <p>Tests reveal how a system behaves, and proofs show what follows from a rule, but neither tells us by itself which rule the user intended. We ask what information is necessary and sufficient to establish that an AI system behaves as intended, and what is the least costly way for an agent to meet a given risk limit, for example by asking the sender a clarifying question instead of running more tests.</p>
 <p>This brings the two ends of our work together: reasoning about what agents can know (stage 1), and measuring how systems behave (stages 2 to 6).</p>
 <ul>
