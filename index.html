@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="t6l2Xvt9najP0q4mY6MnIuQwE-TgIiuT5fcJNAjYDnI" />
   <title>Xiaowei Huang — King's College London</title>
+<meta name="description" content="Xiaowei Huang is an AI+ Professor at King's College London. His research aims to make AI safety a science of measurement: how to know that an AI system does what people intend, and how much evidence is enough.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Xiaowei Huang, King's College London">
+<meta property="og:description" content="Xiaowei Huang is an AI+ Professor at King's College London. His research aims to make AI safety a science of measurement: how to know that an AI system does what people intend, and how much evidence is enough.">
+<meta property="og:url" content="https://xiaoweih.github.io/">
+<meta property="og:image" content="https://xiaoweih.github.io/photos/XiaoweiHuang.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
@@ -474,7 +480,6 @@
     <button class="tablink" onclick="openPage('Funding', this)" role="tab" aria-selected="false" aria-controls="Funding" id="tab-funding">Funding &amp; Grants</button>
     <button class="tablink" onclick="openPage('Service', this)" role="tab" aria-selected="false" aria-controls="Service" id="tab-service">Service</button>
     <button class="tablink" onclick="openPage('Group', this)" role="tab" aria-selected="false" aria-controls="Group" id="tab-group">Research Group</button>
-    <button class="tablink" onclick="openPage('activities', this)" role="tab" aria-selected="false" aria-controls="activities" id="tab-reading">Reading Group</button>
     <button class="tablink" onclick="openPage('Teaching', this)" role="tab" aria-selected="false" aria-controls="Teaching" id="tab-teaching">Teaching</button>
   </div>
 </nav>
@@ -498,6 +503,7 @@
 
 <p>Our work builds on many years of research on making AI <strong>certifiably safe</strong>. My group published one of the first methods for verifying deep neural networks (DLV, 2017). The main techniques we develop are:</p>
 <ul>
+  <li><strong>Identifying intent</strong> — working out what a user means from limited evidence, and when an agent should ask instead of guessing.</li>
   <li><strong>Formal verification</strong> — proving that a neural network, or a system that contains one, behaves correctly for every input in a given region.</li>
   <li><strong>Testing</strong> — generating inputs that exercise untested behaviour, and searching for realistic cases that make a system fail.</li>
   <li><strong>Statistical guarantees</strong> — using conformal prediction, randomised smoothing and rare-event estimation to bound the risk of failure where exact proof does not scale.</li>
@@ -1133,22 +1139,6 @@
 
 </div>
 
-<!-- ── READING GROUP ── -->
-<div id="activities" class="tabcontent" role="tabpanel" aria-labelledby="tab-reading">
-
-<p>The "Robotics and Artificial Intelligence" Reading Group holds a weekly meeting where one member gives a 30–40 minute talk — discussing their own papers, papers from other research groups, or topics of interest. This is followed by Q&amp;A and group discussion.</p>
-
-<h2>Membership</h2>
-<p>Anyone can join by request. If you are interested, please feel free to drop me a message.</p>
-
-<h2>Venue &amp; Meeting Time</h2>
-<p>Meetings are held weekly, both in-person and via <a href="https://liverpool-ac-uk.zoom.us/j/5095221663?pwd=c1JzWTRtWGN1SWtWZUQ3S1llNThQUT09">Zoom</a> (hybrid). Tuesday 11:00–12:00, UK time.</p>
-
-<h2>Talk Schedule</h2>
-<p>Please refer to the <a href="https://cgi.csc.liv.ac.uk/~acps/readinggroup.html">TACPS lab reading group page</a> for detailed schedule information.</p>
-
-</div>
-
 <!-- ── TEACHING ── -->
 <div id="Teaching" class="tabcontent" role="tabpanel" aria-labelledby="tab-teaching">
 
@@ -1172,7 +1162,7 @@
 </footer>
 
 <script>
-function openPage(pageName, elmnt) {
+function openPage(pageName, elmnt, fromHash) {
   // Hide all tab content
   document.querySelectorAll('.tabcontent').forEach(el => {
     el.classList.remove('active');
@@ -1187,8 +1177,35 @@ function openPage(pageName, elmnt) {
   elmnt.classList.add('active');
   elmnt.setAttribute('aria-selected', 'true');
   // Scroll to top of content
-  window.scrollTo({ top: document.querySelector('.tab-nav-wrapper').offsetTop, behavior: 'smooth' });
+  if (!fromHash) {
+    window.scrollTo({ top: document.querySelector('.tab-nav-wrapper').offsetTop, behavior: 'smooth' });
+    // Keep the address in step with the tab, so each tab can be linked to
+    history.pushState(null, '', '#' + pageName.toLowerCase());
+  }
 }
+
+// Open the tab named in the address (e.g. #publications), or the tab holding a linked section
+function openFromHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const name = (id || 'home').toLowerCase();
+  const btn = [...document.querySelectorAll('.tablink')]
+    .find(b => b.getAttribute('aria-controls').toLowerCase() === name);
+  if (btn) {
+    openPage(btn.getAttribute('aria-controls'), btn, true);
+    if (id) window.scrollTo({ top: document.querySelector('.tab-nav-wrapper').offsetTop });
+    return;
+  }
+  const target = document.getElementById(id);
+  const tab = target && target.closest('.tabcontent');
+  if (!tab) return;
+  if (!tab.classList.contains('active')) {
+    openPage(tab.id, document.querySelector('.tablink[aria-controls="' + tab.id + '"]'), true);
+  }
+  target.scrollIntoView();
+}
+window.addEventListener('hashchange', openFromHash);
+window.addEventListener('popstate', openFromHash);
+if (location.hash) openFromHash();
 
 // Auto-update citation and access stats from stats.json (generated by update_stats.py)
 fetch('stats.json').then(r => r.json()).then(data => {
