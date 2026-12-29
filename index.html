@@ -497,11 +497,11 @@
 <h2>Research</h2>
 <p><strong>How can we know that an AI system does what people intend, and how much evidence is enough?</strong></p>
 
-<p>AI systems are beginning to act on our behalf, yet we still judge them mainly by test scores. A system can pass every test, and provably satisfy its specification, and still not do what its user meant. My long-term ambition is a <strong>unified science of AI verification and measurement</strong>, in which each strengthens the other: measurement checks that the assumptions behind a proof hold in practice, and proof shows how far a measurement can be trusted. Before we rely on an AI system, we should be able to say what it is meant to do, how strong the evidence is that it does so, and what risk remains.</p>
+<p>AI systems are beginning to act on our behalf, yet we still judge them mainly by test scores. A system can pass every test, and provably satisfy its specification, and still not do what its user meant. My long-term ambition is a <strong>unified science of AI verification and measurement</strong>, in which each strengthens the other: measurement checks whether the assumptions behind a proof hold in practice, and proof shows how far a measurement can be trusted. Before we rely on an AI system, we should be able to say what it is meant to do, how strong the evidence is that it does so, and what risk remains.</p>
 
 <p>A practical goal is to certify AI agents, whether they act in software, in the physical world or alongside people: in a security operations centre, on the road or in a hospital. Certification would tell users and regulators what an agent may do, what evidence supports it, when it must stop and ask, and when a change means it has to be checked again.</p>
 
-<p>Our work builds on many years of research on making AI <strong>certifiably safe</strong>. My group published one of the first methods for verifying deep neural networks (DLV, 2017). The main techniques we develop are:</p>
+<p>Our work builds on many years of research on making AI <strong>certifiably safe</strong>. My group published one of the first methods for verifying deep neural networks (DLV, 2017). Our research covers:</p>
 <ul>
   <li><strong>Identifying intent</strong> — working out what a user means from limited evidence, and when an agent should ask instead of guessing.</li>
   <li><strong>Formal verification</strong> — proving that a neural network, or a system that contains one, behaves correctly for every input in a given region.</li>
@@ -730,6 +730,7 @@
 
 <p>Tests reveal how a system behaves, and proofs show what follows from a rule, but neither tells us by itself which rule the user intended. We ask what information is necessary and sufficient to establish that an AI system behaves as intended, and what is the least costly way for an agent to meet a given risk limit, for example by asking the sender a clarifying question instead of running more tests.</p>
 <p>This brings the two ends of our work together: reasoning about what agents can know (stage 1), and measuring how systems behave (stages 2 to 6).</p>
+<p>Each direction below addresses a different source of uncertainty: what the user intended, whether test results can be believed, how agents affect each other, whether old evidence still applies, and how often rare failures occur.</p>
 <ul>
   <li><strong>Intention identification</strong>: when are two intentions indistinguishable from the evidence, and how many questions separate them? We have bounded this for learning temporal rules [<a href="https://arxiv.org/abs/2611.17866">ArXiv, 2026</a>].</li>
   <li><strong>Evaluation awareness</strong>: what can test results establish if an agent recognises that it is being evaluated and changes its behaviour?</li>
