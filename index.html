@@ -337,6 +337,13 @@
     .stage-question { font-style: italic; font-size: 1.05rem; }
     .stage-next { border-left: 4px solid var(--clr-accent); padding-left: var(--space-sm); }
 
+    /* ── Selected publications ── */
+    .pub-list { list-style: none; margin-left: 0; padding-left: 0; }
+    .pub-list li { margin-bottom: var(--space-md); }
+    .pub-title { font-weight: 600; }
+    .pub-meta { font-size: 0.88rem; color: var(--clr-text-muted); }
+    .pub-list p { margin: 2px 0 0; }
+
     /* ── Tools grid ── */
     .tools-grid {
       display: grid;
@@ -494,10 +501,10 @@
 
 <p>Our research programme has progressed through several stages, each addressing limitations of the previous one, and now converges on AI evaluation and measurement:</p>
 <ul>
-  <li><strong>Formal verification and testing</strong> — We pioneered SMT-based verification of deep neural networks and developed concolic testing tools (DeepConcolic) and structural coverage criteria, establishing software-engineering-grade assurance for neural networks and learning-enabled autonomous systems.</li>
+  <li><strong>Formal verification and testing</strong> — We pioneered SMT-based verification of deep neural networks and developed concolic testing tools and structural coverage criteria, establishing software-engineering-grade assurance for neural networks and learning-enabled autonomous systems.</li>
   <li><strong>Scalable robustness guarantees</strong> — To move beyond NP-hard exact verification, we developed tighter PAC-Bayesian generalisation bounds, then shifted to distribution-free methods — conformal prediction and randomised smoothing — that provide per-input certificates scaling to production models.</li>
-  <li><strong>Safety of foundation models and AI agents</strong> — We are extending certification to the GenAI era: guardrail construction for LLMs, machine unlearning (FALCON), rare-event safety estimation, deepfake detection (SIDA), and analysing emergent risks such as multi-agent collusion and reasoning failures in LLMs and VLMs.</li>
-  <li><strong>Evaluating generative AI and agents</strong> — A high benchmark score can still mislead. We test whether models keep solving reworded problems (MathAttack, AAAI 2024), understand a problem across several tasks (MathCheck, ICLR 2025), separate kinds of spatial reasoning (Spatial-DISE, ICLR 2026) and reason soundly step by step (Alignment Score, ACL 2026). We showed that agents can mislead another model using only true statements (Lying with Truths, ACL 2026 Outstanding Paper Award), and that test sets for unfamiliar objects can contain familiar ones (IEEE TPAMI 2026).</li>
+  <li><strong>Safety of foundation models and AI agents</strong> — We are extending certification to the GenAI era: guardrail construction for LLMs, machine unlearning, rare-event safety estimation, deepfake detection, and analysing emergent risks such as multi-agent collusion and reasoning failures in LLMs and VLMs.</li>
+  <li><strong>Evaluating generative AI and agents</strong> — A high benchmark score can still mislead. We test whether models really understand a problem or only recognise its familiar form, whether their reasoning holds up step by step, and whether agents can mislead others using only true statements.</li>
   <li><strong>Safety assurance and deployment</strong> — We build end-to-end safety cases integrating testing, verification, runtime monitoring, and hazard analysis — validated on real systems including an autonomous underwater vehicle (SOLITUDE project, Dstl).</li>
 </ul>
 
@@ -793,6 +800,70 @@
 <!-- ── PUBLICATIONS ── -->
 <div id="Publications" class="tabcontent" role="tabpanel" aria-labelledby="tab-pubs">
 
+<h2>Selected Publications</h2>
+<p>For the full list, see <a href="https://scholar.google.co.uk/citations?user=X4fLCCIAAAAJ&hl=en">Google Scholar</a> or <a href="https://dblp.uni-trier.de/pid/60/5414-1.html">dblp</a>. The Research tab explains how the papers fit together.</p>
+
+<h3>Verification and testing</h3>
+<ul class="pub-list">
+  <li>
+    <a class="pub-title" href="https://link.springer.com/chapter/10.1007/978-3-319-63387-9_1">Safety Verification of Deep Neural Networks</a>
+    <div class="pub-meta"><strong>Xiaowei Huang</strong>, Marta Kwiatkowska, Sen Wang, Min Wu. <em>CAV 2017</em></div>
+    <p>One of the first methods to verify a deep neural network automatically, checking that no small change to an input alters its decision.</p>
+  </li>
+  <li>
+    <a class="pub-title" href="https://dl.acm.org/doi/abs/10.1145/3238147.3238172">Concolic Testing for Deep Neural Networks</a>
+    <div class="pub-meta">Youcheng Sun, Min Wu, Wenjie Ruan, <strong>Xiaowei Huang</strong>, Marta Kwiatkowska, Daniel Kroening. <em>ASE 2018</em></div>
+    <p>Brings a systematic software testing technique to neural networks, generating inputs that exercise untested behaviour.</p>
+  </li>
+</ul>
+
+<h3>Guarantees</h3>
+<ul class="pub-list">
+  <li>
+    <a class="pub-title" href="https://proceedings.neurips.cc/paper_files/paper/2020/file/f48c04ffab49ff0e5d1176244fdfb65c-Paper.pdf">How does Weight Correlation Affect the Generalisation Ability of Deep Neural Networks</a>
+    <div class="pub-meta">Gaojie Jin, Xinping Yi, Liang Zhang, Lijun Zhang, Sven Schewe, <strong>Xiaowei Huang</strong>. <em>NeurIPS 2020</em></div>
+    <p>Shows that the similarity between a network's weights affects how well it generalises, and uses this to improve both the theoretical bound and training.</p>
+  </li>
+</ul>
+
+<h3>Generative AI and agents</h3>
+<ul class="pub-list">
+  <li>
+    <a class="pub-title" href="https://arxiv.org/abs/2601.01685">Lying with Truths: Open-Channel Multi-Agent Collusion for Belief Manipulation via Generative Montage</a>
+    <div class="pub-meta">Jinwei Hu, Xinmiao Huang, Youcheng Sun, Yi Dong, <strong>Xiaowei Huang</strong>. <em>ACL 2026 · Outstanding Paper Award</em></div>
+    <p>Shows that colluding agents can lead a model to a false conclusion using only true statements, so checking each statement is not enough.</p>
+  </li>
+  <li>
+    <a class="pub-title" href="https://arxiv.org/abs/2502.01472">FALCON: Fine-grained Activation Manipulation by Contrastive Orthogonal Unalignment for Large Language Model</a>
+    <div class="pub-meta">Jinwei Hu, Zhenglin Huang, Xiangyu Yin, Wenjie Ruan, Guangliang Cheng, Yi Dong, <strong>Xiaowei Huang</strong>. <em>NeurIPS 2025</em></div>
+    <p>Removes harmful knowledge from a language model while keeping its other abilities.</p>
+  </li>
+  <li>
+    <a class="pub-title" href="https://arxiv.org/abs/2402.01822">Building Guardrails for Large Language Models</a>
+    <div class="pub-meta">Yi Dong, Ronghui Mu, Gaojie Jin, Yi Qi, Jinwei Hu, Xingyu Zhao, Jie Meng, Wenjie Ruan, <strong>Xiaowei Huang</strong>. <em>ICML 2024</em></div>
+    <p>Argues that the filters protecting language models need systematic design, verification and testing.</p>
+  </li>
+</ul>
+
+<h3>Evaluation and measurement</h3>
+<ul class="pub-list">
+  <li>
+    <a class="pub-title" href="https://doi.org/10.1109/TPAMI.2025.3650695">Revisiting Out-of-Distribution Detection in Real-Time Object Detection: From Benchmark Pitfalls to a New Mitigation Paradigm</a>
+    <div class="pub-meta">Changshun Wu, Weicheng He, Chih-Hong Cheng, <strong>Xiaowei Huang</strong>, Saddek Bensalem. <em>IEEE TPAMI 2026</em></div>
+    <p>Finds that test sets meant to contain only unfamiliar objects also contain familiar ones, which distorts reported results.</p>
+  </li>
+  <li>
+    <a class="pub-title" href="https://arxiv.org/abs/2510.13394">Spatial-DISE: A Unified Benchmark for Evaluating Spatial Reasoning in Vision-Language Models</a>
+    <div class="pub-meta">Xinmiao Huang, Qisong He, Zhenglin Huang, Boxuan Wang, Zhuoyun Li, Guangliang Cheng, Yi Dong, <strong>Xiaowei Huang</strong>. <em>ICLR 2026</em></div>
+    <p>Separates four kinds of spatial reasoning, so that a single score does not hide what a model cannot do.</p>
+  </li>
+  <li>
+    <a class="pub-title" href="https://openreview.net/forum?id=nDvgHIBRxQ">Is Your Model Really A Good Math Reasoner? Evaluating Mathematical Reasoning with Checklist</a>
+    <div class="pub-meta">Zihao Zhou, Shudong Liu, Maizhen Ning, Wei Liu, Jindong Wang, Derek F. Wong, <strong>Xiaowei Huang</strong>, Qiufeng Wang, Kaizhu Huang. <em>ICLR 2025</em></div>
+    <p>Tests whether a model that solves a maths problem also understands it, by asking about the same problem in several ways.</p>
+  </li>
+</ul>
+
 <h2>Open-Source Tools &amp; Software</h2>
 <p>These aren't just papers — they are open-source tools used by other research groups. All available at <a href="https://github.com/TrustAI/">github.com/TrustAI</a>.</p>
 <div class="tools-grid">
@@ -813,9 +884,6 @@
     <p>Model checker for verifying autonomous multiagent systems, with support for epistemic and strategic reasoning.</p>
   </div>
 </div>
-
-<h2>Publications</h2>
-<p><a href="https://scholar.google.co.uk/citations?user=X4fLCCIAAAAJ&hl=en">Google Scholar</a> &nbsp;|&nbsp; <a href="https://dblp.uni-trier.de/pid/60/5414-1.html">dblp</a></p>
 
 <h2>TrustAI: Tool Demos</h2>
 
