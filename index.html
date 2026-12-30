@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="t6l2Xvt9najP0q4mY6MnIuQwE-TgIiuT5fcJNAjYDnI" />
   <title>Xiaowei Huang — King's College London</title>
-<meta name="description" content="Xiaowei Huang is an AI+ Professor at King's College London. His long-term ambition is a unified science of AI verification and measurement: how to know that an AI system does what people intend, and how much evidence is enough.">
+<meta name="description" content="Xiaowei Huang is an AI+ Professor at King's College London. He is working towards a unified science of AI verification and measurement: how to know that an AI system does what people intend, and how much evidence is enough.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Xiaowei Huang, King's College London">
-<meta property="og:description" content="Xiaowei Huang is an AI+ Professor at King's College London. His long-term ambition is a unified science of AI verification and measurement: how to know that an AI system does what people intend, and how much evidence is enough.">
+<meta property="og:description" content="Xiaowei Huang is an AI+ Professor at King's College London. He is working towards a unified science of AI verification and measurement: how to know that an AI system does what people intend, and how much evidence is enough.">
 <meta property="og:url" content="https://xiaoweih.github.io/">
 <meta property="og:image" content="https://xiaoweih.github.io/photos/XiaoweiHuang.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -497,7 +497,7 @@
 <h2>Research</h2>
 <p><strong>How can we know that an AI system does what people intend, and how much evidence is enough?</strong></p>
 
-<p>AI systems are beginning to act on our behalf, yet we still judge them mainly by test scores. A system can pass every test, and provably satisfy its specification, and still not do what its user meant. My long-term ambition is a <strong>unified science of AI verification and measurement</strong>, in which each strengthens the other: measurement checks whether the assumptions behind a proof hold in practice, and proof shows how far a measurement can be trusted. Before we rely on an AI system, we should be able to say what it is meant to do, how strong the evidence is that it does so, and what risk remains.</p>
+<p>AI systems are beginning to act on our behalf, yet we still judge them mainly by test scores. A system can pass every test, and provably satisfy its specification, and still not do what its user meant. I am working towards a <strong>unified science of AI verification and measurement</strong>, in which each strengthens the other: measurement checks whether the assumptions behind a proof hold in practice, and proof shows how far a measurement can be trusted. A central question is what proofs, statistical evidence and observations of a system in use can establish together that none of them can alone.</p>
 
 <p>A practical goal is to certify AI agents, whether they act in software, in the physical world or alongside people: in a security operations centre, on the road or in a hospital. Certification would tell users and regulators what an agent may do, what evidence supports it, when it must stop and ask, and when a change means it has to be checked again.</p>
 
@@ -509,7 +509,7 @@
   <li><strong>Statistical guarantees</strong> — using conformal prediction, randomised smoothing and rare-event estimation to bound the risk of failure where exact proof does not scale.</li>
   <li><strong>Safeguards for generative AI</strong> — building guardrails, removing hazardous knowledge from models, and detecting deepfakes.</li>
   <li><strong>Evaluation of models and agents</strong> — checking whether models really understand a problem or only recognise its familiar form, and whether agents can mislead others using only true statements.</li>
-  <li><strong>Safety assurance</strong> — combining this evidence with hazard analysis and runtime monitoring into safety cases for real systems, such as autonomous underwater vehicles, and working out when it adds up to a guarantee that still holds after the system changes.</li>
+  <li><strong>Safety assurance</strong> — combining this evidence with hazard analysis and runtime monitoring into safety cases for real systems, such as autonomous underwater vehicles.</li>
 </ul>
 
 <p>The Research tab tells the full story, and the <a href="slides/AI_Evaluation_and_Measurement_Research_Overview.pdf">research overview slides</a> give a visual summary.</p>
@@ -730,15 +730,16 @@
 
 <p>Tests reveal how a system behaves, and proofs show what follows from a rule, but neither tells us by itself which rule the user intended. We ask what information is necessary and sufficient to establish that an AI system behaves as intended, and what is the least costly way for an agent to meet a given risk limit, for example by asking the sender a clarifying question instead of running more tests.</p>
 <p>This brings the two ends of our work together: reasoning about what agents can know (stage 1), and measuring how systems behave (stages 2 to 6).</p>
-<p>Each direction below addresses a different source of uncertainty: what the user intended, whether test results can be believed, how agents affect each other, whether old evidence still applies, how often rare failures occur, and how different kinds of evidence add up.</p>
+<p>Each direction below addresses a different source of uncertainty: what the user intended, whether test results can be believed, how agents affect each other, whether old evidence still applies, and how often rare failures occur.</p>
 <ul>
   <li><strong>Intention identification</strong>: when are two intentions indistinguishable from the evidence, and how many questions separate them? We have bounded this for learning temporal rules [<a href="https://arxiv.org/abs/2611.17866">ArXiv, 2026</a>].</li>
   <li><strong>Evaluation awareness</strong>: what can test results establish if an agent recognises that it is being evaluated and changes its behaviour?</li>
   <li><strong>Compositional safety</strong>: which facts about interactions let us extend guarantees about individual agents to a team? Agents can coordinate true statements to mislead another model [<a href="https://arxiv.org/abs/2601.01685">ACL2026a</a>], so checking each statement is not enough.</li>
   <li><strong>Evidence transfer</strong>: after a model is fine-tuned, unlearns facts [<a href="https://arxiv.org/abs/2502.01472">NeurIPS2025</a>], merges parameters [<a href="https://aclanthology.org/2026.findings-emnlp.1943/">EMNLP Findings, 2026</a>] or has its program revised [<a href="https://doi.org/10.1609/aaai.v40i35.40189">AAAI2026a</a>], which proofs and test results still apply, and how much new evidence is needed?</li>
   <li><strong>Rare agent failures</strong>: in The Alignment Project, supported by the UK AI Security Institute and EPSRC, we adapt rare-event estimation [<a href="https://openaccess.thecvf.com/content/ICCV2023/html/Huang_SAFARI_Versatile_and_Efficient_Evaluations_for_Robustness_of_Interpretability_ICCV_2023_paper.html">ICCV2023</a>] to estimate how often agents deceive people or bypass safeguards. In RobustifAI we test these ideas in autonomous driving, a care robot and a security operations centre.</li>
-  <li><strong>Combining evidence</strong>: safety cases (stage 5) combine evidence by expert argument. When do a proof, a statistical bound and a runtime record together give a guarantee that none of them gives alone, and what is lost if the assumptions behind one of them fail?</li>
 </ul>
+
+<p><strong>Bringing the evidence together.</strong> Safety cases (stage 5) combine evidence by expert argument. We ask when a proof, a statistical bound and a record of an agent's behaviour together give a guarantee that none of them gives alone, how to account for dependence between them, and what remains of the guarantee when an assumption fails.</p>
 
 <h3 class="stage">Textbook and surveys</h3>
 <ul>
