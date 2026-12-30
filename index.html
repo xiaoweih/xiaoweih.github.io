@@ -509,7 +509,7 @@
   <li><strong>Statistical guarantees</strong> — using conformal prediction, randomised smoothing and rare-event estimation to bound the risk of failure where exact proof does not scale.</li>
   <li><strong>Safeguards for generative AI</strong> — building guardrails, removing hazardous knowledge from models, and detecting deepfakes.</li>
   <li><strong>Evaluation of models and agents</strong> — checking whether models really understand a problem or only recognise its familiar form, and whether agents can mislead others using only true statements.</li>
-  <li><strong>Safety assurance</strong> — combining this evidence with hazard analysis and runtime monitoring into safety cases for real systems, such as autonomous underwater vehicles.</li>
+  <li><strong>Safety assurance</strong> — combining this evidence with hazard analysis and runtime monitoring into safety cases for real systems, such as autonomous underwater vehicles. Our next step is to work out when the combined evidence gives a guarantee, and when it still holds after the system changes.</li>
 </ul>
 
 <p>The Research tab tells the full story, and the <a href="slides/AI_Evaluation_and_Measurement_Research_Overview.pdf">research overview slides</a> give a visual summary.</p>
@@ -730,13 +730,14 @@
 
 <p>Tests reveal how a system behaves, and proofs show what follows from a rule, but neither tells us by itself which rule the user intended. We ask what information is necessary and sufficient to establish that an AI system behaves as intended, and what is the least costly way for an agent to meet a given risk limit, for example by asking the sender a clarifying question instead of running more tests.</p>
 <p>This brings the two ends of our work together: reasoning about what agents can know (stage 1), and measuring how systems behave (stages 2 to 6).</p>
-<p>Each direction below addresses a different source of uncertainty: what the user intended, whether test results can be believed, how agents affect each other, whether old evidence still applies, and how often rare failures occur.</p>
+<p>Each direction below addresses a different source of uncertainty: what the user intended, whether test results can be believed, how agents affect each other, whether old evidence still applies, how often rare failures occur, and how different kinds of evidence add up.</p>
 <ul>
   <li><strong>Intention identification</strong>: when are two intentions indistinguishable from the evidence, and how many questions separate them? We have bounded this for learning temporal rules [<a href="https://arxiv.org/abs/2611.17866">ArXiv, 2026</a>].</li>
   <li><strong>Evaluation awareness</strong>: what can test results establish if an agent recognises that it is being evaluated and changes its behaviour?</li>
   <li><strong>Compositional safety</strong>: which facts about interactions let us extend guarantees about individual agents to a team? Agents can coordinate true statements to mislead another model [<a href="https://arxiv.org/abs/2601.01685">ACL2026a</a>], so checking each statement is not enough.</li>
   <li><strong>Evidence transfer</strong>: after a model is fine-tuned, unlearns facts [<a href="https://arxiv.org/abs/2502.01472">NeurIPS2025</a>], merges parameters [<a href="https://aclanthology.org/2026.findings-emnlp.1943/">EMNLP Findings, 2026</a>] or has its program revised [<a href="https://doi.org/10.1609/aaai.v40i35.40189">AAAI2026a</a>], which proofs and test results still apply, and how much new evidence is needed?</li>
   <li><strong>Rare agent failures</strong>: in The Alignment Project, supported by the UK AI Security Institute and EPSRC, we adapt rare-event estimation [<a href="https://openaccess.thecvf.com/content/ICCV2023/html/Huang_SAFARI_Versatile_and_Efficient_Evaluations_for_Robustness_of_Interpretability_ICCV_2023_paper.html">ICCV2023</a>] to estimate how often agents deceive people or bypass safeguards. In RobustifAI we test these ideas in autonomous driving, a care robot and a security operations centre.</li>
+  <li><strong>Combining evidence</strong>: safety cases (stage 5) combine evidence by expert argument. When do a proof, a statistical bound and a runtime record together give a guarantee that none of them gives alone, and what is lost if the assumptions behind one of them fail?</li>
 </ul>
 
 <h3 class="stage">Textbook and surveys</h3>
