@@ -521,7 +521,7 @@
     <li><strong>Textbook:</strong> co-author of <a href="https://link.springer.com/book/10.1007/978-981-19-6814-3"><em>Machine Learning Safety</em></a> (Springer, 2023), with <span id="stat-accesses">64,000+</span> accesses as of <span id="stat-date-accesses">October 2026</span></li>
     <li><strong>Current projects:</strong> coordinator of <a href="https://robustifai.eu">RobustifAI</a> (€9.3M EU Horizon Europe, 18 partners), and rare-event estimation for AI agents, funded through <a href="https://www.aisi.gov.uk/grants">the Alignment Project</a></li>
     <li><strong>Community:</strong> co-chair of the <a href="https://www.aisafetyw.org">AISafety@IJCAI</a> and <a href="https://safeai.webs.upv.es">SafeAI@AAAI</a> workshops since 2019, and member of the Colleges of Experts of two UK government departments: the Department for Business, Innovation, Science and Trade (BIST; previously under DSIT) and the Department for Digital, Culture, Media and Sport (DCMS)</li>
-    <li><strong>Recognition:</strong> <span id="stat-citations">11,300+</span> citations as of <span id="stat-date-citations">January 2027</span> (<a href="https://scholar.google.co.uk/citations?user=X4fLCCIAAAAJ&hl=en">Google Scholar</a>), and senior member of IEEE</li>
+    <li><strong>Recognition:</strong> <span id="stat-citations">11,300+</span> citations and an h-index of <span id="stat-hindex">47</span> as of <span id="stat-date-citations">January 2027</span> (<a href="https://scholar.google.co.uk/citations?user=X4fLCCIAAAAJ&hl=en">Google Scholar</a>), and senior member of IEEE</li>
   </ul>
 </div>
 
@@ -1108,7 +1108,7 @@
 </ul>
 
 <h2>Alumni</h2>
-<p>Our 10+ PhD graduates and postdocs now hold faculty and research positions at Exeter, Liverpool, Dundee, Wuhan, MBZUAI, Imperial College London, King's College London, Purple Mountain Laboratories, and other institutions worldwide.</p>
+<p>Our 10+ PhD graduates and postdocs now hold faculty and research positions at Exeter, Liverpool, Dundee, Wuhan, Macau, MBZUAI, Imperial College London, King's College London, Purple Mountain Laboratories, and other institutions worldwide.</p>
 
 <h3>PhD Graduates (including those completing their theses)</h3>
 <ul class="member-list">
@@ -1120,7 +1120,7 @@
   <li><a href="https://dengyu-wu.github.io/d-wu/">Dr Dengyu Wu</a> (co-supervisor: <a href="https://sites.google.com/site/xinpingyi00/">Dr. Xinping Yi</a>) <div class="member-topic">Energy efficient deep learning</div><span class="member-period">10/2019–07/2024, now postdoc at King's College London</span></li>
   <li><a href="https://www.dundee.ac.uk/people/perley-xu">Dr Perley (Peipei) Xu</a> (co-supervisor: <a href="http://cgi.csc.liv.ac.uk/~frank/">Prof. Frank Wolter</a>) <div class="member-topic">Verification of deep learning</div><span class="member-period">06/2019–07/2024, now Lecturer at University of Dundee</span></li>
   <li>Dr Amany Alshareef (co-supervisor: <a href="http://cgi.csc.liv.ac.uk/~sven/">Prof. Sven Schewe</a>) <div class="member-topic">Testing deep learning</div><span class="member-period">03/2019–12/2023</span></li>
-  <li><a href="https://alexkael.github.io">Dr Gaojie Jin</a> (co-supervisor: <a href="https://sites.google.com/site/xinpingyi00/">Dr. Xinping Yi</a>) <div class="member-topic">Reliable Deep Neural Networks with Randomised Weights</div><span class="member-period">03/2019–07/2023, now Lecturer at University of Exeter</span></li>
+  <li><a href="https://alexkael.github.io">Dr Gaojie Jin</a> (co-supervisor: <a href="https://sites.google.com/site/xinpingyi00/">Dr. Xinping Yi</a>) <div class="member-topic">Reliable Deep Neural Networks with Randomised Weights</div><span class="member-period">03/2019–07/2023, now Assistant Professor at University of Macau</span></li>
   <li><a href="https://havelhuang.github.io">Dr Wei Huang</a> (co-supervisor: Prof. Shang-Hong Lai, NTHU Taiwan) <div class="member-topic">Verification and Validation of Machine Learning Safety</div><span class="member-period">02/2019–07/2023, now at Purple Mountain Laboratories</span></li>
 </ul>
 
@@ -1228,6 +1228,7 @@ fetch('stats.json').then(r => r.json()).then(data => {
   };
   if (data.citations) {
     document.getElementById('stat-citations').textContent = fmt(data.citations).toLocaleString() + '+';
+    if (data.hindex) document.getElementById('stat-hindex').textContent = data.hindex;
     document.getElementById('stat-date-citations').textContent = fmtDate(data.updated);
   }
   if (data.accesses) {
